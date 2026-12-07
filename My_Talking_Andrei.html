@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>My Talking Andrei ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+    h1, h2, h3, .font-game { font-family: 'Fredoka', sans-serif; }
+    #app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      max-height: 880px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #1e293b;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.75);
+      transition: filter 0.45s ease;
+    }
+    @media (min-width: 500px) {
+      #app-shell { height: 95dvh; border-radius: 30px; border: 3px solid rgba(255,255,255,0.22); }
+    }
+
+    .toy-btn { transition: transform 0.13s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s; cursor: pointer; }
+    .toy-btn:active { transform: scale(0.93); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animații Andrei */
+    @keyframes idleBreathe {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-3px) scaleY(1.008); }
+    }
+    @keyframes happyBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-14px) scale(1.03, 0.98); }
+      70% { transform: translateY(-4px) scale(0.99, 1.01); }
+    }
+    @keyframes tickleShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-4deg) scale(1.02); }
+      40% { transform: rotate(4deg) scale(1.02); }
+      60% { transform: rotate(-3deg) scale(1.01); }
+      80% { transform: rotate(3deg) scale(1.01); }
+    }
+    @keyframes hugSqueeze {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.09, 1.05); }
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.85); }
+      100% { opacity: 0; transform: translateY(-100px) scale(1.3); }
+    }
+    @keyframes fallDown {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(135px) rotate(170deg); }
+    }
+    @keyframes flyToMouth {
+      0% { opacity: 1; transform: translate(0, 0) scale(1.25); }
+      75% { opacity: 1; transform: translate(0, -170px) scale(0.92); }
+      100% { opacity: 0; transform: translate(0, -195px) scale(0.15); }
+    }
+    @keyframes cameraFlash {
+      0% { opacity: 0.96; }
+      100% { opacity: 0; }
+    }
+    @keyframes pulseRec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+      50% { box-shadow: 0 0 0 11px rgba(239, 68, 68, 0); }
+    }
+
+    .anim-idle { animation: idleBreathe 3.2s ease-in-out infinite; transform-origin: bottom center; }
+    .anim-bounce { animation: happyBounce 0.55s ease-out; transform-origin: bottom center; }
+    .anim-tickle { animation: tickleShake 0.55s ease-in-out; transform-origin: bottom center; }
+    .anim-hug { animation: hugSqueeze 0.85s ease-in-out; transform-origin: center center; }
+    .particle-float { position: absolute; pointer-events: none; animation: floatUp 1.25s ease-out forwards; z-index: 45; font-size: 22px; }
+    .particle-fall { position: absolute; pointer-events: none; animation: fallDown 1.1s ease-in forwards; z-index: 45; font-size: 16px; }
+    .food-fly { position: absolute; left: 50%; bottom: 145px; margin-left: -22px; font-size: 42px; pointer-events: none; z-index: 45; animation: flyToMouth 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .rec-active { animation: pulseRec 1.1s infinite; background: #dc2626 !important; color: #fff !important; }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Bliț foto & Vizor excursii -->
+    <div id="camera-flash-overlay" class="hidden absolute inset-0 bg-white z-50 pointer-events-none"></div>
+    <div id="camera-viewfinder" class="hidden absolute inset-4 z-40 pointer-events-none border-2 border-white/85 rounded-3xl flex flex-col justify-between p-3">
+      <div class="flex justify-between items-center text-[10px] font-extrabold text-white drop-shadow">
+        <span class="bg-rose-600/90 px-2 py-0.5 rounded-full">● REC POLAROID</span>
+        <span class="bg-black/60 px-2 py-0.5 rounded-full">ANDREI &amp; CORINA ❤️</span>
+      </div>
+      <div class="flex justify-between items-center text-[10px] font-bold text-white/95 drop-shadow">
+        <span>[+] FOCUS OK</span>
+        <span>📸</span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BARA DE SUS (HUD)                                                   -->
+    <!-- =================================================================== -->
+    <header class="relative z-30 px-3 pt-2.5 pb-1.5 bg-white/92 backdrop-blur-md border-b border-white/70 shadow-sm">
+      <div class="flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-amber-400 text-white font-game font-bold text-sm flex items-center justify-center shadow">A</div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-game font-bold text-sm text-slate-900 leading-none">ANDREI ❤️</span>
+              <span id="hud-level-badge" class="bg-indigo-600 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">Nv. 1</span>
+              <span id="save-pill" class="opacity-0 transition-opacity duration-300 text-[9px] font-extrabold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">💾 Salvat</span>
+            </div>
+            <div class="w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+              <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-indigo-500 to-pink-500 transition-all duration-300" style="width: 20%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1 bg-amber-100 border border-amber-300 text-amber-950 px-2.5 py-1 rounded-full text-xs font-extrabold shadow-sm">
+            <span>🪙</span>
+            <span id="hud-coins">750</span>
+          </div>
+          <button id="btn-open-settings" class="toy-btn w-8 h-8 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center text-sm shadow-sm" title="Setări">⚙️</button>
+        </div>
+      </div>
+
+      <!-- 4 Bare de nevoi -->
+      <div class="grid grid-cols-4 gap-1.5 mt-2">
+        <div class="bg-rose-50 border border-rose-200 rounded-xl px-1.5 py-1">
+          <div class="flex justify-between text-[10px] font-extrabold text-rose-700"><span>❤️ Iubire</span><span id="val-love">88%</span></div>
+          <div class="w-full h-1.5 bg-rose-200 rounded-full overflow-hidden mt-0.5"><div id="bar-love" class="h-full bg-rose-500 transition-all" style="width:88%"></div></div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl px-1.5 py-1">
+          <div class="flex justify-between text-[10px] font-extrabold text-amber-800"><span>🍔 Foame</span><span id="val-hunger">75%</span></div>
+          <div class="w-full h-1.5 bg-amber-200 rounded-full overflow-hidden mt-0.5"><div id="bar-hunger" class="h-full bg-amber-500 transition-all" style="width:75%"></div></div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-1.5 py-1">
+          <div class="flex justify-between text-[10px] font-extrabold text-emerald-800"><span>⚡ Energie</span><span id="val-energy">82%</span></div>
+          <div class="w-full h-1.5 bg-emerald-200 rounded-full overflow-hidden mt-0.5"><div id="bar-energy" class="h-full bg-emerald-500 transition-all" style="width:82%"></div></div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-xl px-1.5 py-1">
+          <div class="flex justify-between text-[10px] font-extrabold text-sky-800"><span>🧼 Igienă</span><span id="val-hygiene">90%</span></div>
+          <div class="w-full h-1.5 bg-sky-200 rounded-full overflow-hidden mt-0.5"><div id="bar-hygiene" class="h-full bg-sky-500 transition-all" style="width:90%"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- SCENA PRINCIPALĂ (DECOR DETALIAT + ANDREI ÎNALT & ATLETIC)           -->
+    <!-- =================================================================== -->
+    <main id="main-stage" class="relative flex-1 flex flex-col justify-between overflow-hidden">
+      <!-- DECORURI CAMERE & EXCURSII (SVG MULTI-STRAT) -->
+      <div id="room-scenery-layer" class="absolute inset-0 pointer-events-none z-0">
+        <!-- 1. SUFRAGERIE -->
+        <div id="decor-living" class="w-full h-full relative">
+          <svg id="svg-living-room" viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice" class="w-full h-full"></svg>
+        </div>
+
+        <!-- 2. BUCĂTĂRIE -->
+        <div id="decor-kitchen" class="hidden w-full h-full relative">
+          <svg id="svg-kitchen-room" viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice" class="w-full h-full"></svg>
+        </div>
+
+        <!-- 3. BAIE & FRIZERIE -->
+        <div id="decor-bathroom" class="hidden w-full h-full relative">
+          <svg id="svg-bath-room" viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice" class="w-full h-full"></svg>
+        </div>
+
+        <!-- 4. DORMITOR -->
+        <div id="decor-bedroom" class="hidden w-full h-full relative">
+          <svg id="svg-bedroom-room" viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice" class="w-full h-full"></svg>
+          <div id="bedroom-night-veil" class="hidden absolute inset-0 bg-slate-950/72 transition-opacity duration-500 pointer-events-none"></div>
+          <button id="btn-toggle-lamp" class="pointer-events-auto toy-btn absolute right-3.5 top-3.5 bg-amber-300 border-2 border-amber-500 text-slate-900 font-extrabold px-3 py-1.5 rounded-full text-xs shadow-lg flex items-center gap-1 z-20">
+            <span id="lamp-icon">💡</span><span id="lamp-label">Stinge becul</span>
+          </button>
+        </div>
+
+        <!-- 5. EXCURSII ÎN AER LIBER -->
+        <div id="decor-excursion" class="hidden w-full h-full relative">
+          <svg id="svg-excursion-scene" viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice" class="w-full h-full"></svg>
+          <div class="absolute top-2.5 left-1/2 -translate-x-1/2 bg-slate-950/80 backdrop-blur-md text-white border border-white/25 px-3.5 py-1 rounded-full text-[11px] font-extrabold shadow-lg whitespace-nowrap">
+            📍 <span id="active-exc-badge">Munții Măcinului</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BULA DE DIALOG -->
+      <div class="relative z-20 px-4 pt-2 flex justify-center">
+        <div id="speech-bubble" class="bg-white/95 backdrop-blur-md border-2 border-pink-300 text-slate-800 px-3.5 py-1.5 rounded-2xl shadow-md max-w-[92%] text-center text-xs font-bold leading-snug relative">
+          <span id="speech-text">Bună, Corina! Ce facem azi, iubire? ❤️</span>
+        </div>
+      </div>
+
+      <!-- CONTAINER PARTICULE & CLĂBUCI -->
+      <div id="effects-layer" class="absolute inset-0 pointer-events-none z-30"></div>
+
+      <!-- ================================================================= -->
+      <!-- PERSONAJUL ANDREI (SILUETĂ ÎNALTĂ, SLABĂ ȘI ATLETICĂ 260x430)      -->
+      <!-- ================================================================= -->
+      <div id="andrei-stage" class="relative z-10 flex-1 flex items-end justify-center pb-1">
+        <div id="andrei-character" class="anim-idle relative w-[240px] h-[396px] flex items-end justify-center">
+          <svg id="andrei-svg" viewBox="0 0 260 430" class="w-full h-full overflow-visible">
+            <defs>
+              <linearGradient id="skinFaceGrad" x1="0" y1="0" x2="0.15" y2="1">
+                <stop offset="0%" stop-color="#f7cfb0"/>
+                <stop offset="55%" stop-color="#ebb488"/>
+                <stop offset="100%" stop-color="#d59567"/>
+              </linearGradient>
+              <linearGradient id="skinBodyGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d79668"/>
+                <stop offset="28%" stop-color="#f3c59e"/>
+                <stop offset="72%" stop-color="#f0be94"/>
+                <stop offset="100%" stop-color="#cd8a5c"/>
+              </linearGradient>
+              <linearGradient id="neckShadowGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b57347"/>
+                <stop offset="55%" stop-color="#e5aa7d"/>
+                <stop offset="100%" stop-color="#f0be94"/>
+              </linearGradient>
+              <radialGradient id="hairCurlDark" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#4e3423"/>
+                <stop offset="65%" stop-color="#2e1c11"/>
+                <stop offset="100%" stop-color="#190e08"/>
+              </radialGradient>
+              <radialGradient id="hairCurlWarm" cx="35%" cy="25%" r="70%">
+                <stop offset="0%" stop-color="#5c3e2b"/>
+                <stop offset="65%" stop-color="#382214"/>
+                <stop offset="100%" stop-color="#1f120a"/>
+              </radialGradient>
+              <radialGradient id="irisGrad" cx="45%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#6b3e1d"/>
+                <stop offset="65%" stop-color="#3b1f0b"/>
+                <stop offset="100%" stop-color="#1c0d04"/>
+              </radialGradient>
+              <linearGradient id="blackTeeGrad" x1="0" y1="0" x2="1" y2="0.3">
+                <stop offset="0%" stop-color="#1f2937"/>
+                <stop offset="30%" stop-color="#111827"/>
+                <stop offset="75%" stop-color="#090d16"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+              <radialGradient id="floorShadowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(0,0,0,0.34)"/>
+                <stop offset="75%" stop-color="rgba(0,0,0,0.14)"/>
+                <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Umbră suplă pe podea -->
+            <ellipse cx="130" cy="422" rx="64" ry="10" fill="url(#floorShadowGrad)"/>
+
+            <!-- ============================================================= -->
+            <!-- PICIOARE LUNGI ȘI ZVELTE + ȘORT SPORT / PANTALONI SLIM-FIT    -->
+            <!-- ============================================================= -->
+            <g id="legs-bare">
+              <!-- Gambe lungi, drepte și suple -->
+              <path d="M104,282 L122,282 L120,404 L106,404 Z" fill="url(#skinBodyGrad)"/>
+              <path d="M138,282 L156,282 L154,404 L140,404 Z" fill="url(#skinBodyGrad)"/>
+              <!-- Umbră fină sub șort -->
+              <rect x="104" y="314" width="18" height="7" fill="rgba(120,60,20,0.18)"/>
+              <rect x="138" y="314" width="18" height="7" fill="rgba(120,60,20,0.18)"/>
+              <!-- Șosete albe -->
+              <rect x="105" y="393" width="16" height="11" rx="2.5" fill="#f8fafc"/>
+              <rect x="139" y="393" width="16" height="11" rx="2.5" fill="#f8fafc"/>
+              <!-- Adidași sport supli -->
+              <path d="M96,404 Q112,397 124,406 L125,418 L94,418 Z" fill="#1e293b"/>
+              <path d="M94,416 L125,416 L124,421 L95,421 Z" fill="#ffffff"/>
+              <path d="M105,404 L114,404" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+
+              <path d="M136,406 Q148,397 164,404 L166,418 L135,418 Z" fill="#1e293b"/>
+              <path d="M135,416 L166,416 L165,421 L136,421 Z" fill="#ffffff"/>
+              <path d="M146,404 L155,404" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+
+              <!-- Pantaloni scurți sport negri cu dungă laterală albă -->
+              <path d="M95,254 L165,254 L169,317 L133,317 L130,287 L127,317 L91,317 Z" fill="#0f172a"/>
+              <path d="M95,254 L165,254 L165,261 L95,261 Z" fill="#1e293b"/>
+              <line x1="94" y1="260" x2="91" y2="315" stroke="#f8fafc" stroke-width="2.2"/>
+              <line x1="166" y1="260" x2="169" y2="315" stroke="#f8fafc" stroke-width="2.2"/>
+            </g>
+
+            <!-- Pantaloni lungi slim-fit pentru ținutele casual / elegante -->
+            <g id="legs-long" class="hidden">
+              <path id="long-pants-path" d="M95,254 L165,254 L161,407 L137,407 L130,288 L123,407 L99,407 Z" fill="#1e293b"/>
+              <line x1="130" y1="258" x2="130" y2="288" stroke="rgba(0,0,0,0.3)" stroke-width="1.8"/>
+              <path d="M95,406 Q111,401 125,407 L126,420 L94,420 Z" fill="#f8fafc"/>
+              <path d="M135,407 Q149,401 165,406 L166,420 L134,420 Z" fill="#f8fafc"/>
+            </g>
+
+            <!-- ============================================================= -->
+            <!-- BRAȚE LUNGI ȘI TONIFIATE                                      -->
+            <!-- ============================================================= -->
+            <g id="left-arm">
+              <path id="exc-strap-l" class="hidden" d="M96,158 Q88,195 96,232" stroke="#ea580c" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+              <path d="M84,164 C68,180 65,212 67,242 C68,256 71,269 73,279" stroke="url(#skinBodyGrad)" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <path d="M67,200 Q76,204 84,199" stroke="rgba(120,60,20,0.22)" stroke-width="3" fill="none"/>
+              <ellipse cx="73" cy="282" rx="8.5" ry="11" fill="url(#skinFaceGrad)"/>
+              <path d="M78,278 Q82,283 79,288" stroke="#c88659" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <!-- Băț drumeție munte -->
+              <g id="exc-pole" class="hidden">
+                <line x1="73" y1="270" x2="67" y2="420" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="69" y="266" width="8" height="14" rx="2.5" fill="#ea580c"/>
+              </g>
+              <!-- Ceas metalic -->
+              <g id="acc-watch" class="hidden">
+                <rect x="64" y="265" width="17" height="5.5" rx="2.5" fill="#94a3b8"/>
+                <circle cx="72.5" cy="267.8" r="4.5" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.4"/>
+              </g>
+            </g>
+
+            <g id="right-arm">
+              <path id="exc-strap-r" class="hidden" d="M164,158 Q172,195 164,232" stroke="#ea580c" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+              <path d="M176,164 C192,180 195,212 193,242 C192,256 189,269 187,279" stroke="url(#skinBodyGrad)" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <path d="M176,199 Q184,204 193,200" stroke="rgba(120,60,20,0.22)" stroke-width="3" fill="none"/>
+              <ellipse cx="187" cy="282" rx="8.5" ry="11" fill="url(#skinFaceGrad)"/>
+              <path d="M182,278 Q178,283 181,288" stroke="#c88659" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- ============================================================= -->
+            <!-- GÂT SUBȚIRE ȘI TRUNCHI V-TAPER (UMERI ATLETICI -> TALIE SUPLĂ) -->
+            <!-- ============================================================= -->
+            <rect x="118" y="124" width="24" height="36" rx="10" fill="url(#neckShadowGrad)"/>
+            <path d="M102,158 Q118,162 126,160 M158,158 Q142,162 134,160" stroke="#c9885b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M81,158 Q130,147 179,158 L165,256 L95,256 Z" fill="url(#skinBodyGrad)"/>
+
+            <!-- ============================================================= -->
+            <!-- 9 ȚINUTE CROITE PE SILUETA ÎNALTĂ ȘI ATLETICĂ                -->
+            <!-- ============================================================= -->
+            <!-- 1. Tricou Sport Negru mulat atletic cu 3 dungi albe pe umeri & emblemă 3 bare -->
+            <g id="outfit-sport-black">
+              <path d="M80,160 Q105,149 130,160 Q155,149 180,160 L194,198 L175,204 L165,256 L95,256 L85,204 L66,198 Z" fill="url(#blackTeeGrad)"/>
+              <path d="M114,154 Q130,168 146,154" stroke="#374151" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+              <path d="M104,198 Q112,216 106,240" stroke="#374151" stroke-width="1.3" fill="none" opacity="0.55"/>
+              <path d="M156,198 Q148,216 154,240" stroke="#374151" stroke-width="1.3" fill="none" opacity="0.55"/>
+              <!-- 3 dungi albe pe umeri/mâneci -->
+              <line x1="81" y1="161" x2="68" y2="196" stroke="#ffffff" stroke-width="2"/>
+              <line x1="85" y1="162" x2="72" y2="197" stroke="#ffffff" stroke-width="2"/>
+              <line x1="89" y1="163" x2="76" y2="198" stroke="#ffffff" stroke-width="2"/>
+              <line x1="179" y1="161" x2="192" y2="196" stroke="#ffffff" stroke-width="2"/>
+              <line x1="175" y1="162" x2="188" y2="197" stroke="#ffffff" stroke-width="2"/>
+              <line x1="171" y1="163" x2="184" y2="198" stroke="#ffffff" stroke-width="2"/>
+              <!-- Logo alb 3 bare pe piept -->
+              <polygon points="145,193 148,193 148,188 145,190" fill="#ffffff"/>
+              <polygon points="150,193 153,193 153,184 150,186" fill="#ffffff"/>
+              <polygon points="155,193 158,193 158,180 155,182" fill="#ffffff"/>
+            </g>
+
+            <!-- 2. Hanorac Informatică <code/> -->
+            <g id="outfit-hoodie-it" class="hidden">
+              <path d="M77,158 Q130,147 183,158 L196,245 L177,248 L167,258 L93,258 L83,248 L64,245 Z" fill="#312e81"/>
+              <path d="M109,154 Q130,174 151,154" stroke="#6366f1" stroke-width="5" fill="none"/>
+              <line x1="120" y1="166" x2="120" y2="188" stroke="#e0e7ff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="140" y1="166" x2="140" y2="188" stroke="#e0e7ff" stroke-width="2" stroke-linecap="round"/>
+              <path d="M105,224 L155,224 L159,256 L101,256 Z" fill="#1e1b4b" opacity="0.55"/>
+              <text x="130" y="211" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="bold" font-size="14">&lt;code/&gt;</text>
+            </g>
+
+            <!-- 3. Cămașă Albă Date -->
+            <g id="outfit-shirt-white" class="hidden">
+              <path d="M80,160 Q130,149 180,160 L193,204 L174,208 L165,257 L95,257 L86,208 L67,204 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+              <line x1="130" y1="160" x2="130" y2="257" stroke="#cbd5e1" stroke-width="1.4"/>
+              <circle cx="130" cy="182" r="2" fill="#94a3b8"/>
+              <circle cx="130" cy="205" r="2" fill="#94a3b8"/>
+              <circle cx="130" cy="228" r="2" fill="#94a3b8"/>
+              <polygon points="114,153 130,167 122,175 110,159" fill="#e2e8f0"/>
+              <polygon points="146,153 130,167 138,175 150,159" fill="#e2e8f0"/>
+            </g>
+
+            <!-- 4. Maiou Sală Fitness -->
+            <g id="outfit-tank-gym" class="hidden">
+              <path d="M98,155 L110,155 Q130,178 150,155 L162,155 L165,256 L95,256 Z" fill="#0f172a"/>
+              <path d="M110,155 Q130,178 150,155" stroke="#facc15" stroke-width="2.2" fill="none"/>
+              <text x="130" y="212" text-anchor="middle" fill="#facc15" font-weight="900" font-size="12" letter-spacing="0.8">GYM PRO</text>
+            </g>
+
+            <!-- 5. Vestă Pescuit Dunăre -->
+            <g id="outfit-fishing-vest" class="hidden">
+              <path d="M80,160 Q130,149 180,160 L193,199 L174,204 L165,256 L95,256 L86,204 L67,199 Z" fill="#166534"/>
+              <rect x="93" y="157" width="33" height="99" rx="3.5" fill="#a16207"/>
+              <rect x="134" y="157" width="33" height="99" rx="3.5" fill="#a16207"/>
+              <rect x="98" y="204" width="22" height="22" rx="2.5" fill="#713f12"/>
+              <rect x="140" y="204" width="22" height="22" rx="2.5" fill="#713f12"/>
+            </g>
+
+            <!-- 6. Pulover Crem -->
+            <g id="outfit-sweater-cream" class="hidden">
+              <path d="M78,159 Q130,148 182,159 L195,245 L176,248 L166,257 L94,257 L84,248 L65,245 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+              <path d="M112,154 Q130,168 148,154" stroke="#b45309" stroke-width="4" fill="none"/>
+            </g>
+
+            <!-- 7. Geacă de Blugi -->
+            <g id="outfit-denim-jacket" class="hidden">
+              <path d="M78,159 Q130,148 182,159 L195,245 L176,248 L166,257 L94,257 L84,248 L65,245 Z" fill="#1d4ed8"/>
+              <rect x="116" y="158" width="28" height="99" fill="#ffffff"/>
+              <line x1="116" y1="158" x2="116" y2="257" stroke="#93c5fd" stroke-width="1.8"/>
+              <line x1="144" y1="158" x2="144" y2="257" stroke="#93c5fd" stroke-width="1.8"/>
+            </g>
+
+            <!-- 8. Costum Slim-Fit -->
+            <g id="outfit-suit-slim" class="hidden">
+              <path d="M78,159 Q130,148 182,159 L195,245 L176,248 L166,257 L94,257 L84,248 L65,245 Z" fill="#0f172a"/>
+              <polygon points="115,155 145,155 130,206" fill="#ffffff"/>
+              <polygon points="124,162 136,162 130,167" fill="#e11d48"/>
+              <circle cx="130" cy="216" r="2" fill="#64748b"/>
+              <circle cx="130" cy="234" r="2" fill="#64748b"/>
+            </g>
+
+            <!-- 9. Pijama cu Stele -->
+            <g id="outfit-pajama-stars" class="hidden">
+              <path d="M80,160 Q130,149 180,160 L193,204 L174,208 L165,257 L95,257 L86,208 L67,204 Z" fill="#1e3a8a"/>
+              <text x="103" y="198" font-size="12">⭐</text>
+              <text x="142" y="218" font-size="12">🌙</text>
+              <text x="118" y="240" font-size="11">✨</text>
+            </g>
+
+            <!-- Zona interacțiune trunchi -->
+            <rect id="hit-belly" x="92" y="160" width="76" height="96" fill="transparent" class="cursor-pointer"/>
+
+            <!-- ============================================================= -->
+            <!-- CAPUL LUI ANDREI (FAȚĂ OVALĂ ALUNGITĂ, MAXILAR DEFINIT)       -->
+            <!-- ============================================================= -->
+            <g id="head-group" class="cursor-pointer">
+              <!-- Umbră sub bărbie pe gât -->
+              <ellipse cx="130" cy="136" rx="16" ry="6" fill="rgba(120,60,20,0.25)"/>
+
+              <!-- Urechi suple apropiate de cap -->
+              <ellipse cx="92" cy="87" rx="6" ry="12" fill="url(#skinFaceGrad)"/>
+              <path d="M93,81 Q90,87 93,93" stroke="#c58356" stroke-width="1.5" fill="none"/>
+              <ellipse cx="168" cy="87" rx="6" ry="12" fill="url(#skinFaceGrad)"/>
+              <path d="M167,81 Q170,87 167,93" stroke="#c58356" stroke-width="1.5" fill="none"/>
+
+              <!-- Contur față ovală alungită cu maxilar sculptat -->
+              <path d="M95,62 C95,34 165,34 165,62 L163,97 C161,117 146,133 130,134 C114,133 99,117 97,97 Z" fill="url(#skinFaceGrad)"/>
+
+              <!-- PĂR ȘATEN CREȚ SUS CU FADE PE LATERALE (4 LUNGIMI: 3 -> 0) -->
+              <g id="hair-layer-3">
+                <!-- Fade scurt pe laterale -->
+                <path d="M93,74 C90,46 106,25 130,25 C154,25 170,46 167,74 C163,59 153,51 130,51 C107,51 97,59 93,74 Z" fill="url(#hairCurlDark)"/>
+                <!-- Bucle voluminoase în partea superioară -->
+                <circle cx="103" cy="45" r="11.5" fill="url(#hairCurlDark)"/>
+                <circle cx="117" cy="36" r="13.5" fill="url(#hairCurlWarm)"/>
+                <circle cx="131" cy="34" r="14.5" fill="url(#hairCurlDark)"/>
+                <circle cx="146" cy="37" r="13.5" fill="url(#hairCurlWarm)"/>
+                <circle cx="158" cy="46" r="11" fill="url(#hairCurlDark)"/>
+                <circle cx="111" cy="50" r="10.5" fill="url(#hairCurlWarm)"/>
+                <circle cx="126" cy="48" r="11.5" fill="url(#hairCurlDark)"/>
+                <circle cx="141" cy="49" r="11.5" fill="url(#hairCurlWarm)"/>
+                <circle cx="152" cy="52" r="9.5" fill="url(#hairCurlDark)"/>
+              </g>
+              <g id="hair-layer-2" class="hidden">
+                <path d="M94,71 C92,48 107,31 130,31 C153,31 168,48 166,71 C162,58 152,52 130,52 C108,52 98,58 94,71 Z" fill="url(#hairCurlDark)"/>
+                <circle cx="108" cy="45" r="10" fill="url(#hairCurlWarm)"/>
+                <circle cx="123" cy="39" r="11" fill="url(#hairCurlDark)"/>
+                <circle cx="138" cy="39" r="11" fill="url(#hairCurlWarm)"/>
+                <circle cx="153" cy="46" r="10" fill="url(#hairCurlDark)"/>
+              </g>
+              <g id="hair-layer-1" class="hidden">
+                <path d="M95,68 C94,48 109,37 130,37 C151,37 166,48 165,68 C161,57 151,53 130,53 C109,53 99,57 95,68 Z" fill="url(#hairCurlDark)"/>
+              </g>
+              <g id="hair-layer-0" class="hidden">
+                <path d="M96,66 C96,50 110,42 130,42 C150,42 164,50 164,66 C159,57 149,54 130,54 C111,54 101,57 96,66 Z" fill="#4a3222" opacity="0.88"/>
+              </g>
+
+              <!-- Sprâncene naturale -->
+              <path d="M105,69 Q114,65 123,68.5" stroke="#2d1b10" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M137,68.5 Q146,65 155,69" stroke="#2d1b10" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+              <!-- OCHI CĂPRUI EXPRESIVI -->
+              <g id="eyes-open">
+                <ellipse cx="114" cy="79" rx="8.2" ry="6" fill="#ffffff"/>
+                <circle id="pupil-left" cx="114" cy="79" r="4.1" fill="url(#irisGrad)"/>
+                <circle cx="114" cy="79" r="1.9" fill="#090d16"/>
+                <circle cx="115.8" cy="77.2" r="1.4" fill="#ffffff"/>
+                <path d="M106,77.5 Q114,72 122,77.5" stroke="#2d1b10" stroke-width="1.4" fill="none"/>
+
+                <ellipse cx="146" cy="79" rx="8.2" ry="6" fill="#ffffff"/>
+                <circle id="pupil-right" cx="146" cy="79" r="4.1" fill="url(#irisGrad)"/>
+                <circle cx="146" cy="79" r="1.9" fill="#090d16"/>
+                <circle cx="147.8" cy="77.2" r="1.4" fill="#ffffff"/>
+                <path d="M138,77.5 Q146,72 154,77.5" stroke="#2d1b10" stroke-width="1.4" fill="none"/>
+              </g>
+              <g id="eyes-closed" class="hidden">
+                <path d="M106,80 Q114,85 122,80" stroke="#2d1b10" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                <path d="M138,80 Q146,85 154,80" stroke="#2d1b10" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- Nas fin & bine conturat -->
+              <path d="M130,78 L128,94 Q130,97.5 133,94" stroke="#c07f52" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+
+              <!-- Obraji discreți -->
+              <ellipse cx="106" cy="95" rx="6.5" ry="3.5" fill="#f43f5e" opacity="0.16"/>
+              <ellipse cx="154" cy="95" rx="6.5" ry="3.5" fill="#f43f5e" opacity="0.16"/>
+
+              <!-- Gură animată -->
+              <g id="mouth-idle">
+                <path d="M119,108 Q130,115.5 141,108" stroke="#881337" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                <path d="M125,114 Q130,115.5 135,114" stroke="#c88659" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+              </g>
+              <g id="mouth-open" class="hidden">
+                <ellipse cx="130" cy="110.5" rx="9.5" ry="6.8" fill="#881337"/>
+                <path d="M123,107.5 Q130,109 137,107.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="130" cy="114" rx="5" ry="3" fill="#fb7185"/>
+              </g>
+
+              <!-- ACCESORII PE CAP / FAȚĂ -->
+              <g id="acc-sunglasses" class="hidden">
+                <rect x="102" y="73" width="24" height="13" rx="3.5" fill="#090d16" stroke="#facc15" stroke-width="1.8"/>
+                <rect x="134" y="73" width="24" height="13" rx="3.5" fill="#090d16" stroke="#facc15" stroke-width="1.8"/>
+                <line x1="126" y1="78" x2="134" y2="78" stroke="#facc15" stroke-width="2.2"/>
+                <line x1="106" y1="76" x2="113" y2="83" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+                <line x1="138" y1="76" x2="145" y2="83" stroke="rgba(255,255,255,0.35)" stroke-width="1.6"/>
+              </g>
+              <g id="acc-headphones" class="hidden">
+                <path d="M88,82 C88,32 172,32 172,82" stroke="#1e293b" stroke-width="6.5" fill="none"/>
+                <rect x="81" y="72" width="11" height="24" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2"/>
+                <rect x="168" y="72" width="11" height="24" rx="5" fill="#0f172a" stroke="#ec4899" stroke-width="2.2"/>
+              </g>
+              <g id="acc-cap" class="hidden">
+                <path d="M95,54 C98,30 162,30 165,54 Z" fill="#dc2626"/>
+                <ellipse cx="130" cy="54" rx="44" ry="7" fill="#991b1b"/>
+              </g>
+              <g id="acc-fisherhat" class="hidden">
+                <ellipse cx="130" cy="53" rx="50" ry="9.5" fill="#713f12"/>
+                <path d="M101,53 L106,32 L154,32 L159,53 Z" fill="#a16207"/>
+                <rect x="104" y="47" width="52" height="4.5" fill="#166534"/>
+              </g>
+              <g id="acc-crown" class="hidden">
+                <polygon points="108,36 113,16 123,28 130,11 137,28 147,16 152,36" fill="#facc15" stroke="#ca8a04" stroke-width="1.8"/>
+                <circle cx="130" cy="28" r="2.4" fill="#ef4444"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- PANOURI DE ACȚIUNI SPECIFICE FIECĂREI CAMERE                      -->
+      <!-- ================================================================= -->
+      <div class="relative z-20 px-3 pb-2">
+        <!-- 1. PANOU SUFRAGERIE -->
+        <div id="panel-living" class="bg-white/92 backdrop-blur-md p-2 rounded-2xl shadow-lg border border-white flex items-center justify-between gap-2">
+          <button id="btn-mic-talk" class="toy-btn flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
+            <span class="text-base">🎤</span>
+            <span id="mic-btn-label">Vorbește</span>
+          </button>
+          <button id="btn-say-line" class="toy-btn flex-1 bg-gradient-to-r from-pink-500 to-rose-500 text-white font-extrabold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
+            <span class="text-base">🗣️</span>
+            <span>Zice ceva</span>
+          </button>
+          <button id="btn-pet-living" class="toy-btn bg-amber-100 border border-amber-300 text-amber-900 font-extrabold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1" title="Mângâie-l">
+            <span>🤗</span><span>Iubire</span>
+          </button>
+        </div>
+
+        <!-- 2. PANOU BUCĂTĂRIE -->
+        <div id="panel-kitchen" class="hidden bg-white/92 backdrop-blur-md p-2 rounded-2xl shadow-lg border border-amber-200">
+          <div id="food-carousel" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+
+        <!-- 3. PANOU BAIE & FRIZERIE -->
+        <div id="panel-bathroom" class="hidden bg-white/92 backdrop-blur-md p-2 rounded-2xl shadow-lg border border-sky-200 grid grid-cols-5 gap-1.5">
+          <button id="btn-bath-soap" class="toy-btn bg-sky-100 border border-sky-300 rounded-xl py-1.5 flex flex-col items-center">
+            <span class="text-lg">🧼</span><span class="text-[10px] font-extrabold text-sky-900">Săpun</span>
+          </button>
+          <button id="btn-bath-shower" class="toy-btn bg-blue-100 border border-blue-300 rounded-xl py-1.5 flex flex-col items-center">
+            <span class="text-lg">🚿</span><span class="text-[10px] font-extrabold text-blue-900">Duș</span>
+          </button>
+          <button id="btn-bath-teeth" class="toy-btn bg-teal-100 border border-teal-300 rounded-xl py-1.5 flex flex-col items-center">
+            <span class="text-lg">🪥</span><span class="text-[10px] font-extrabold text-teal-900">Dinți</span>
+          </button>
+          <button id="btn-bath-clipper" class="toy-btn bg-amber-100 border border-amber-300 rounded-xl py-1.5 flex flex-col items-center">
+            <span class="text-lg">✂️</span><span class="text-[10px] font-extrabold text-amber-900">Tunde</span>
+          </button>
+          <button id="btn-bath-growhair" class="toy-btn bg-purple-100 border border-purple-300 rounded-xl py-1.5 flex flex-col items-center">
+            <span class="text-lg">🧴</span><span class="text-[10px] font-extrabold text-purple-900">Bucle</span>
+          </button>
+        </div>
+
+        <!-- 4. PANOU DORMITOR -->
+        <div id="panel-bedroom" class="hidden bg-white/92 backdrop-blur-md p-2.5 rounded-2xl shadow-lg border border-purple-200 flex items-center justify-between gap-2">
+          <div class="text-xs font-bold text-slate-700" id="bedroom-status-text">Andrei e treaz. Stinge becul ca să doarmă!</div>
+          <button id="btn-sleep-action" class="toy-btn bg-indigo-600 text-white font-extrabold px-4 py-2 rounded-xl text-xs shrink-0">🌙 Culcă-l</button>
+        </div>
+
+        <!-- 5. PANOU LIVE EXCURSIE -->
+        <div id="panel-excursion" class="hidden bg-slate-950/88 backdrop-blur-md p-2 rounded-2xl shadow-xl border border-white/25 flex flex-col gap-1.5">
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btn-exc-snapshot" class="toy-btn bg-gradient-to-r from-pink-500 to-amber-500 text-white font-extrabold py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
+              <span class="text-base">📸</span><span>Fă o poză suvenir</span>
+            </button>
+            <button id="btn-exc-moment" class="toy-btn bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-extrabold py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
+              <span id="exc-moment-icon" class="text-base">✨</span><span id="exc-moment-label">Moment împreună</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="btn-exc-other" class="toy-btn bg-sky-600 text-white font-bold py-1.5 px-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
+              <span>🗺️</span><span>Alt loc</span>
+            </button>
+            <button id="btn-exc-album" class="toy-btn bg-purple-600 text-white font-bold py-1.5 px-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
+              <span>🖼️</span><span>Album (<span id="live-album-count">0</span>)</span>
+            </button>
+            <button id="btn-exc-home" class="toy-btn bg-white text-slate-900 font-extrabold py-1.5 px-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
+              <span>🏠</span><span>Acasă</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BARA DE NAVIGARE JOS (7 BUTOANE)                                    -->
+    <!-- =================================================================== -->
+    <nav id="bottom-nav" class="relative z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-1.5 grid grid-cols-7 gap-0.5">
+      <button class="nav-tab toy-btn flex flex-col items-center py-1 rounded-xl bg-pink-100 text-pink-800" data-tab="living">
+        <span class="text-base leading-none">🛋️</span><span class="text-[9px] font-extrabold mt-0.5">Sufragerie</span>
+      </button>
+      <button class="nav-tab toy-btn flex flex-col items-center py-1 rounded-xl text-slate-600" data-tab="kitchen">
+        <span class="text-base leading-none">🍽️</span><span class="text-[9px] font-extrabold mt-0.5">Bucătărie</span>
+      </button>
+      <button class="nav-tab toy-btn flex flex-col items-center py-1 rounded-xl text-slate-600" data-tab="bathroom">
+        <span class="text-base leading-none">🚿</span><span class="text-[9px] font-extrabold mt-0.5">Baie</span>
+      </button>
+      <button class="nav-tab toy-btn flex flex-col items-center py-1 rounded-xl text-slate-600" data-tab="bedroom">
+        <span class="text-base leading-none">🛏️</span><span class="text-[9px] font-extrabold mt-0.5">Dormitor</span>
+      </button>
+      <button class="nav-tab toy-btn flex flex-col items-center py-1 rounded-xl text-slate-600" data-tab="excursions">
+        <span class="text-base leading-none">🏔️</span><span class="text-[9px] font-extrabold mt-0.5">Excursii</span>
+      </button>
+      <button class="nav-tab toy-btn flex flex-col items-center py-1 rounded-xl text-slate-600" data-tab="games">
+        <span class="text-base leading-none">🎮</span><span class="text-[9px] font-extrabold mt-0.5">Jocuri</span>
+      </button>
+      <button class="nav-tab toy-btn flex flex-col items-center py-1 rounded-xl text-slate-600" data-tab="shop">
+        <span class="text-base leading-none">🛍️</span><span class="text-[9px] font-extrabold mt-0.5">Magazin</span>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 1: EXCURSII & ALBUM FOTO POLAROID                             -->
+    <!-- =================================================================== -->
+    <div id="excursion-modal" class="hidden absolute inset-0 z-50 bg-slate-950/94 backdrop-blur-md text-white flex flex-col justify-between p-4 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/15 pb-2">
+        <h2 class="text-lg font-game font-bold text-sky-300">🏔️ Excursii &amp; 📸 Album Foto</h2>
+        <button id="close-excursion" class="w-8 h-8 rounded-full bg-white/15 font-bold">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 my-2">
+        <button id="tab-exc-dest" class="toy-btn bg-sky-600 text-white font-extrabold py-1.5 rounded-xl text-xs">🗺️ Destinații (5)</button>
+        <button id="tab-exc-album" class="toy-btn bg-white/15 text-white font-extrabold py-1.5 rounded-xl text-xs">🖼️ Album Foto (<span id="album-tab-count">0</span>)</button>
+      </div>
+
+      <div id="exc-view-dest" class="flex-1 flex flex-col justify-between gap-2">
+        <div id="postcard-preview" class="rounded-3xl p-3 bg-gradient-to-b from-amber-300 via-emerald-300 to-emerald-800 text-slate-950 shadow-xl border-2 border-white/40 flex flex-col items-center text-center gap-1">
+          <div id="postcard-emojis" class="text-3xl">🏔️👦🏻🥾</div>
+          <div id="postcard-title" class="text-sm font-extrabold">Munții Măcinului – Vf. Țuțuiatu</div>
+          <div id="postcard-caption" class="text-xs font-semibold opacity-90">„Priveliște superbă de sus alături de tine, bebe! ❤️”</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <button class="exc-dest-btn toy-btn bg-emerald-600/50 border-2 border-emerald-300 p-2 rounded-2xl text-left flex items-center gap-2" data-dest="macin">
+            <span class="text-xl">🏔️</span>
+            <div><div class="text-[11px] font-extrabold">Munții Măcinului</div><div class="text-[9px] text-emerald-100">Vf. Țuțuiatu</div></div>
+          </button>
+          <button class="exc-dest-btn toy-btn bg-indigo-600/40 border border-indigo-300/60 p-2 rounded-2xl text-left flex items-center gap-2" data-dest="bucegi">
+            <span class="text-xl">⛰️</span>
+            <div><div class="text-[11px] font-extrabold">Munții Bucegi</div><div class="text-[9px] text-indigo-100">Babele &amp; Caraiman</div></div>
+          </button>
+          <button class="exc-dest-btn toy-btn bg-amber-600/40 border border-amber-300/60 p-2 rounded-2xl text-left flex items-center gap-2" data-dest="dunare">
+            <span class="text-xl">🎣</span>
+            <div><div class="text-[11px] font-extrabold">Malul Dunării</div><div class="text-[9px] text-amber-100">Apus &amp; Ponton</div></div>
+          </button>
+          <button class="exc-dest-btn toy-btn bg-cyan-600/40 border border-cyan-300/60 p-2 rounded-2xl text-left flex items-center gap-2" data-dest="mare">
+            <span class="text-xl">🏖️</span>
+            <div><div class="text-[11px] font-extrabold">Plaja Mării Negre</div><div class="text-[9px] text-cyan-100">Soare &amp; Valuri</div></div>
+          </button>
+          <button class="exc-dest-btn col-span-2 toy-btn bg-pink-600/40 border border-pink-300/60 p-2 rounded-2xl text-left flex items-center justify-center gap-2" data-dest="romantic">
+            <span class="text-xl">🕯️</span>
+            <div><div class="text-[11px] font-extrabold">Seară Romantică sub Stele</div><div class="text-[9px] text-pink-100">Terasă panoramică, lumânări &amp; luminițe bokeh</div></div>
+          </button>
+        </div>
+
+        <button id="btn-depart-excursion" class="toy-btn w-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 text-slate-950 font-extrabold py-3 rounded-2xl text-sm shadow-xl flex items-center justify-center gap-2">
+          <span class="text-lg">🚀</span><span>Pleacă în excursie!</span>
+        </button>
+      </div>
+
+      <div id="exc-view-album" class="hidden flex-1 flex flex-col gap-2 overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold text-amber-300">🖼️ Albumul Nostru (<span id="album-count">0</span>)</h3>
+          <span class="text-[10px] text-slate-400">Apasă pe o poză s-o vezi mare</span>
+        </div>
+        <div id="photo-album-grid" class="grid grid-cols-2 gap-2.5 pb-2"></div>
+      </div>
+
+      <div id="photo-lightbox" class="hidden absolute inset-0 z-50 bg-black/92 p-5 flex flex-col items-center justify-center gap-3">
+        <div class="bg-white text-slate-900 p-3 pb-4 rounded-3xl w-full max-w-xs shadow-2xl flex flex-col items-center text-center">
+          <div id="lb-scene-box" class="w-full h-44 rounded-2xl overflow-hidden mb-2"></div>
+          <div id="lb-title" class="text-sm font-extrabold text-slate-900"></div>
+          <p id="lb-caption" class="text-xs text-slate-700 font-semibold mt-1"></p>
+          <span id="lb-date" class="text-[10px] text-slate-400 mt-1"></span>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-lb-delete" class="toy-btn bg-rose-600 text-white font-bold px-4 py-2 rounded-xl text-xs">🗑️ Șterge poza</button>
+          <button id="btn-lb-close" class="toy-btn bg-white text-slate-900 font-extrabold px-5 py-2 rounded-xl text-xs">Închide</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 2: 4 MINI-JOCURI (PESCUIT DUNĂRE, SALĂ, COD IT, X ȘI 0)       -->
+    <!-- =================================================================== -->
+    <div id="games-modal" class="hidden absolute inset-0 z-50 bg-slate-950/95 backdrop-blur-md text-white flex flex-col justify-between p-4 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/15 pb-2">
+        <h2 class="text-lg font-game font-bold text-amber-300">🎮 Mini-Jocuri cu Andrei</h2>
+        <button id="close-games" class="w-8 h-8 rounded-full bg-white/15 font-bold">✕</button>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1.5 my-2">
+        <button class="game-tab toy-btn bg-sky-600 text-white font-extrabold py-1.5 rounded-xl text-[11px]" data-game="fishing">🎣 Dunăre</button>
+        <button class="game-tab toy-btn bg-white/15 text-white font-extrabold py-1.5 rounded-xl text-[11px]" data-game="gym">💪 Sală</button>
+        <button class="game-tab toy-btn bg-white/15 text-white font-extrabold py-1.5 rounded-xl text-[11px]" data-game="coding">💻 Cod IT</button>
+        <button class="game-tab toy-btn bg-white/15 text-white font-extrabold py-1.5 rounded-xl text-[11px]" data-game="ttt">⭕ X și 0</button>
+      </div>
+
+      <!-- JOC 1: PESCUIT LA DUNĂRE CU LANSETA -->
+      <div id="game-view-fishing" class="flex-1 flex flex-col justify-between gap-2">
+        <div class="relative rounded-3xl overflow-hidden border-2 border-sky-400/50 h-56 bg-gradient-to-b from-amber-300 via-sky-400 to-blue-950">
+          <svg viewBox="0 0 360 220" class="w-full h-full">
+            <defs>
+              <linearGradient id="danubeWater" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#082f49"/>
+              </linearGradient>
+            </defs>
+            <circle cx="290" cy="42" r="20" fill="#fef08a"/>
+            <polygon points="0,115 65,52 135,115" fill="#166534"/>
+            <polygon points="95,115 175,42 255,115" fill="#15803d"/>
+            <polygon points="220,115 300,60 360,115" fill="#14532d"/>
+            <rect y="115" width="360" height="105" fill="url(#danubeWater)"/>
+            <ellipse cx="290" cy="135" rx="35" ry="4" fill="#fde047" opacity="0.45"/>
+            <path d="M0,152 Q45,145 90,152 T180,152 T270,152 T360,152" stroke="#7dd3fc" stroke-width="2" fill="none"/>
+            <path d="M0,185 Q45,178 90,185 T180,185 T270,185 T360,185" stroke="#38bdf8" stroke-width="2" fill="none"/>
+            <line x1="15" y1="215" x2="135" y2="85" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+            <line id="fishing-line" x1="135" y1="85" x2="220" y2="155" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <g id="fishing-bobber" transform="translate(220, 155)">
+              <ellipse cx="0" cy="8" rx="14" ry="3.5" fill="none" stroke="#bae6fd" stroke-width="1.4"/>
+              <circle cx="0" cy="-4" r="6" fill="#ef4444"/>
+              <circle cx="0" cy="3" r="6" fill="#ffffff"/>
+            </g>
+          </svg>
+          <div id="fish-status-badge" class="absolute top-2.5 left-3 bg-slate-950/80 px-3 py-1 rounded-full text-xs font-extrabold text-amber-300">
+            Apasă „Aruncă lanseta” în Dunăre!
+          </div>
+          <div id="fish-catch-popup" class="hidden absolute inset-0 bg-slate-950/88 flex flex-col items-center justify-center p-4 text-center">
+            <div id="fish-catch-emoji" class="text-5xl mb-1">🐟</div>
+            <div id="fish-catch-title" class="text-base font-extrabold text-amber-300">Ai prins un Șalău de 3.4 kg!</div>
+            <div id="fish-catch-reward" class="text-xs font-bold text-emerald-300 mt-1">+45 🪙 • +18 XP</div>
+          </div>
+        </div>
+
+        <div class="bg-white/10 p-3 rounded-2xl border border-white/15">
+          <div class="flex justify-between text-[11px] font-extrabold mb-1">
+            <span>Tensiune fir (ține în zona verde!)</span>
+            <span id="fish-progress-text">0%</span>
+          </div>
+          <div class="relative w-full h-5 bg-slate-800 rounded-full overflow-hidden border border-white/20">
+            <div class="absolute top-0 bottom-0 left-[32%] w-[36%] bg-emerald-500/40 border-x-2 border-emerald-400"></div>
+            <div id="fish-tension-cursor" class="absolute top-0 bottom-0 w-3 bg-amber-400 rounded-full shadow" style="left: 15%"></div>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-2">
+            <div id="fish-reel-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-fish-cast" class="toy-btn bg-sky-500 text-slate-950 font-extrabold py-3 rounded-2xl text-xs shadow">🎣 Aruncă lanseta</button>
+          <button id="btn-fish-reel" class="toy-btn bg-amber-400 text-slate-950 font-extrabold py-3 rounded-2xl text-xs shadow">🔄 Trage de mulinetă!</button>
+        </div>
+      </div>
+
+      <!-- JOC 2: ANTRENAMENT LA SALĂ -->
+      <div id="game-view-gym" class="hidden flex-1 flex flex-col justify-between gap-2">
+        <div class="bg-gradient-to-b from-slate-800 to-slate-900 rounded-3xl p-4 border border-amber-400/30 text-center flex flex-col items-center justify-center flex-1">
+          <div id="gym-emoji" class="text-6xl mb-2">🏋🏻‍♂️</div>
+          <div class="text-sm font-extrabold text-amber-300" id="gym-reps-label">Repetări: 0 / 5</div>
+          <p class="text-xs text-slate-300 mt-1">Apasă când indicatorul ajunge în zona verde pentru o repetare perfectă!</p>
+
+          <div class="relative w-full h-6 bg-slate-950 rounded-full overflow-hidden border border-white/20 mt-4">
+            <div class="absolute top-0 bottom-0 left-[38%] w-[24%] bg-emerald-500/50 border-x-2 border-emerald-400"></div>
+            <div id="gym-slider" class="absolute top-0 bottom-0 w-3 bg-rose-500 rounded-full" style="left: 0%"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-gym-lift" class="toy-btn bg-amber-400 text-slate-950 font-extrabold py-3 rounded-2xl text-xs shadow">💪 Ridică gantera!</button>
+          <button id="btn-gym-shake" class="toy-btn bg-emerald-500 text-slate-950 font-extrabold py-3 rounded-2xl text-xs shadow">🥤 Shake Proteic (+Bonus)</button>
+        </div>
+      </div>
+
+      <!-- JOC 3: DEBUG & CODE IT -->
+      <div id="game-view-coding" class="hidden flex-1 flex flex-col justify-between gap-2">
+        <div class="bg-slate-900 rounded-3xl p-3.5 border border-indigo-400/40 flex flex-col gap-2">
+          <div class="flex justify-between items-center">
+            <span class="text-[11px] font-extrabold text-sky-400">💻 Facultatea de Informatică • Debug</span>
+            <span id="code-score-badge" class="text-[11px] font-extrabold text-emerald-400">Rezolvate: 0</span>
+          </div>
+          <pre id="code-snippet-box" class="bg-black/75 text-emerald-300 p-3 rounded-2xl text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+          <div id="code-question-text" class="text-xs font-bold text-white"></div>
+        </div>
+        <div id="code-options-list" class="flex flex-col gap-1.5"></div>
+      </div>
+
+      <!-- JOC 4: X ȘI 0 CU ANDREI -->
+      <div id="game-view-ttt" class="hidden flex-1 flex flex-col justify-between items-center gap-2">
+        <div id="ttt-status" class="text-xs font-extrabold text-pink-300 bg-white/10 px-4 py-1.5 rounded-full">Tu ești ❌, Andrei este ⭕</div>
+        <div id="ttt-board" class="grid grid-cols-3 gap-2 w-64 h-64"></div>
+        <button id="btn-ttt-reset" class="toy-btn bg-indigo-500 text-white font-extrabold px-6 py-2.5 rounded-2xl text-xs">🔄 Meci nou</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 3: MAGAZIN (GARDEROBĂ + MOBILIER ÎN TOATE CELE 4 CAMERE)       -->
+    <!-- =================================================================== -->
+    <div id="shop-modal" class="hidden absolute inset-0 z-50 bg-slate-950/95 backdrop-blur-md text-white flex flex-col justify-between p-4 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/15 pb-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg font-game font-bold text-amber-300">🛍️ Magazin</h2>
+          <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">🪙 <span id="shop-coins">750</span></span>
+        </div>
+        <button id="close-shop" class="w-8 h-8 rounded-full bg-white/15 font-bold">✕</button>
+      </div>
+
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar my-2 pb-1">
+        <button class="shop-cat-btn shrink-0 bg-pink-600 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs" data-cat="outfits">👕 Haine (9)</button>
+        <button class="shop-cat-btn shrink-0 bg-white/15 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs" data-cat="accessories">🕶️ Accesorii (6)</button>
+        <button class="shop-cat-btn shrink-0 bg-white/15 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs" data-cat="furn-living">🛋️ Sufragerie</button>
+        <button class="shop-cat-btn shrink-0 bg-white/15 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs" data-cat="furn-kitchen">🍽️ Bucătărie</button>
+        <button class="shop-cat-btn shrink-0 bg-white/15 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs" data-cat="furn-bath">🚿 Baie</button>
+        <button class="shop-cat-btn shrink-0 bg-white/15 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs" data-cat="furn-bedroom">🛏️ Dormitor</button>
+      </div>
+
+      <div id="shop-items-grid" class="flex-1 grid grid-cols-2 gap-2 overflow-y-auto pb-2"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL 4: SETĂRI, TRANSFER PROGRES & RESETARE                        -->
+    <!-- =================================================================== -->
+    <div id="settings-modal" class="hidden absolute inset-0 z-50 bg-slate-950/94 backdrop-blur-md text-white flex flex-col justify-between p-4 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/15 pb-2">
+        <h2 class="text-lg font-game font-bold text-indigo-300">⚙️ Setări &amp; Progres</h2>
+        <button id="close-settings" class="w-8 h-8 rounded-full bg-white/15 font-bold">✕</button>
+      </div>
+
+      <div class="flex flex-col gap-2.5 my-2">
+        <div class="bg-white/10 p-3 rounded-2xl border border-white/15 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-extrabold">🔊 Sunete &amp; Voce Bariton</div>
+            <div class="text-[10px] text-slate-300">Activează sau oprește sunetele</div>
+          </div>
+          <button id="btn-toggle-mute" class="toy-btn bg-emerald-500 text-slate-950 font-extrabold px-4 py-1.5 rounded-xl text-xs">Pornit</button>
+        </div>
+
+        <div class="bg-white/10 p-3 rounded-2xl border border-white/15">
+          <div class="flex justify-between text-xs font-extrabold mb-1">
+            <span>🎙️ Grosime voce bărbat</span>
+            <span id="pitch-val-label">0.74x</span>
+          </div>
+          <input id="voice-pitch-range" type="range" min="0.62" max="0.90" step="0.02" value="0.74" class="w-full accent-pink-500"/>
+        </div>
+
+        <div class="bg-indigo-950/60 p-3 rounded-2xl border border-indigo-400/30 flex flex-col gap-2">
+          <div class="text-xs font-extrabold text-indigo-300">💾 Salvare &amp; Transfer Progres</div>
+          <p class="text-[10px] text-slate-300">Progresul se salvează automat pe telefon. Poți copia codul ca să îl muți pe alt dispozitiv:</p>
+          <div class="flex gap-1.5">
+            <button id="btn-copy-save" class="toy-btn flex-1 bg-indigo-500 text-white font-extrabold py-2 rounded-xl text-xs">📋 Copiază codul</button>
+            <button id="btn-import-save" class="toy-btn flex-1 bg-emerald-500 text-slate-950 font-extrabold py-2 rounded-xl text-xs">📥 Încarcă cod</button>
+          </div>
+          <input id="import-save-input" type="text" placeholder="Lipește aici codul salvat..." class="w-full px-3 py-1.5 rounded-xl bg-white/95 text-slate-900 text-xs font-semibold outline-none"/>
+        </div>
+
+        <div class="bg-rose-950/50 p-3 rounded-2xl border border-rose-500/30 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-extrabold text-rose-300">🔄 Resetează progresul</div>
+            <div class="text-[10px] text-slate-300">Reîncepe jocul de la zero</div>
+          </div>
+          <button id="btn-reset-game" class="toy-btn bg-rose-600 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs">Resetează</button>
+        </div>
+      </div>
+
+      <button id="btn-settings-done" class="toy-btn w-full bg-white text-slate-900 font-extrabold py-2.5 rounded-2xl text-sm">Gata</button>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. STARE IMPLICITĂ & MIGRARE SIGURĂ DIN LOCALSTORAGE
+     *************************************************************************/
+    const STORAGE_KEY = 'my_talking_andrei_v7_tall';
+
+    const DEFAULT_STATE = {
+      coins: 750,
+      xp: 20,
+      level: 1,
+      room: 'living',
+      isSleeping: false,
+      hairLength: 3, // 3 = bucle bogate, 2 = tuns scurt lejer, 1 = fade scurt, 0 = buzz cut
+      muted: false,
+      voicePitch: 0.74,
+      needs: {
+        love: 88,
+        hunger: 75,
+        energy: 82,
+        hygiene: 90
+      },
+      equippedOutfit: 'sport-black',
+      equippedAccessory: null,
+      ownedClothes: ['sport-black'],
+      ownedAccessories: [],
+      furniture: {
+        living: { sofa: 0, desk: 0, window: 0, decor: 0 },
+        kitchen: { counter: 0, appliances: 0, table: 0, decor: 0 },
+        bath: { tub: 0, vanity: 0, tiles: 0, decor: 0 },
+        bedroom: { bed: 0, nightstand: 0, dresser: 0, decor: 0 }
+      },
+      ownedFurniture: {
+        living: ['sofa-0', 'desk-0', 'window-0', 'decor-0'],
+        kitchen: ['counter-0', 'appliances-0', 'table-0', 'decor-0'],
+        bath: ['tub-0', 'vanity-0', 'tiles-0', 'decor-0'],
+        bedroom: ['bed-0', 'nightstand-0', 'dresser-0', 'decor-0']
+      },
+      album: [],
+      excursion: null
+    };
+
+    function deepMergeSafe(base, saved) {
+      if (!saved || typeof saved !== 'object') return JSON.parse(JSON.stringify(base));
+      const out = Array.isArray(base) ? [...base] : { ...base };
+      for (const key of Object.keys(base)) {
+        if (Object.prototype.hasOwnProperty.call(saved, key) && saved[key] !== null && saved[key] !== undefined) {
+          if (typeof base[key] === 'object' && !Array.isArray(base[key])) {
+            out[key] = deepMergeSafe(base[key], saved[key]);
+          } else if (Array.isArray(base[key])) {
+            out[key] = Array.isArray(saved[key]) ? saved[key] : [...base[key]];
+          } else if (typeof saved[key] === typeof base[key]) {
+            out[key] = saved[key];
+          }
+        }
+      }
+      return out;
+    }
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('my_talking_andrei_v6_polished');
+      if (raw) state = deepMergeSafe(DEFAULT_STATE, JSON.parse(raw));
+    } catch (e) {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    state.excursion = null;
+
+    let savePillTimer = null;
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const pill = document.getElementById('save-pill');
+        if (pill) {
+          pill.style.opacity = '1';
+          clearTimeout(savePillTimer);
+          savePillTimer = setTimeout(() => { pill.style.opacity = '0'; }, 1200);
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveState(); });
+    window.addEventListener('pagehide', saveState);
+
+    const clamp = (v, min = 0, max = 100) => Math.max(min, Math.min(max, Math.round(v)));
+
+    /*************************************************************************
+     * 2. SUNETE WEB AUDIO API & VOCE DE BĂRBAT (BARITON)
+     *************************************************************************/
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSFX(type) {
+      if (state.muted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now); osc.stop(now + 0.09);
+        } else if (type === 'heart') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523, now);
+          osc.frequency.setValueAtTime(659, now + 0.08);
+          osc.frequency.setValueAtTime(784, now + 0.16);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now); osc.stop(now + 0.3);
+        } else if (type === 'eat') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(180, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+          osc.start(now); osc.stop(now + 0.13);
+        } else if (type === 'clipper') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(132, now);
+          osc.frequency.linearRampToValueAtTime(154, now + 0.25);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.28);
+        } else if (type === 'coin') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.setValueAtTime(1174, now + 0.07);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.22);
+        }
+      } catch (e) {}
+    }
+
+    let mouthTimer = null;
+    function animateMouthFor(durationMs) {
+      clearInterval(mouthTimer);
+      const mIdle = document.getElementById('mouth-idle');
+      const mOpen = document.getElementById('mouth-open');
+      let open = true;
+      mouthTimer = setInterval(() => {
+        if (mIdle && mOpen) {
+          mIdle.classList.toggle('hidden', open);
+          mOpen.classList.toggle('hidden', !open);
+        }
+        open = !open;
+      }, 145);
+      setTimeout(() => {
+        clearInterval(mouthTimer);
+        if (mIdle && mOpen) {
+          mIdle.classList.remove('hidden');
+          mOpen.classList.add('hidden');
+        }
+      }, durationMs);
+    }
+
+    const AFFECTIONS = ['bebe', 'iubire', 'pui', 'frumoaso', 'scumpo', 'Corina'];
+    const randomAffection = () => AFFECTIONS[Math.floor(Math.random() * AFFECTIONS.length)];
+
+    const DIALOGUE_LINES = [
+      () => `Ce mai faci, ${randomAffection()}? Mi-era dor de tine! ❤️`,
+      () => `Am terminat laboratorul la Info, acum sunt 100% al tău, ${randomAffection()}! 💻`,
+      () => `Mergem azi la o sesiune de sală sau la o shaorma bună, ${randomAffection()}? 💪🌯`,
+      () => `Abia aștept să mergem la Dunăre cu lanseta, ${randomAffection()}! 🎣`,
+      () => `Ești cea mai frumoasă fată din univers, Corina! Te iubesc mult! 💖`,
+      () => `Dă-mi o îmbrățișare mare, ${randomAffection()}, că îmi dă energie maximă! 🤗`
+    ];
+
+    function speakMaleLine(text) {
+      const bubble = document.getElementById('speech-text');
+      if (bubble) bubble.textContent = text;
+      const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}]/gu, '');
+      const estDuration = Math.min(4200, Math.max(1300, cleanText.length * 62));
+      animateMouthFor(estDuration);
+
+      if (state.muted || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = 'ro-RO';
+        utter.pitch = state.voicePitch || 0.74;
+        utter.rate = 0.94;
+        const voices = window.speechSynthesis.getVoices();
+        const roMale = voices.find(v => v.lang.includes('ro') && /male|andrei|ioan|george/i.test(v.name))
+                    || voices.find(v => v.lang.includes('ro'));
+        if (roMale) utter.voice = roMale;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    /* Înregistrare microfon + redare bariton */
+    let mediaRecorder = null;
+    let isRecording = false;
+    const micBtn = document.getElementById('btn-mic-talk');
+    const micLabel = document.getElementById('mic-btn-label');
+
+    micBtn.addEventListener('click', async () => {
+      if (isRecording && mediaRecorder) {
+        mediaRecorder.stop();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        speakMaleLine(`Microfonul e blocat în această fereastră, ${randomAffection()}, dar apasă „Zice ceva” ca să vorbesc cu tine! 🗣️`);
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        isRecording = true;
+        micBtn.classList.add('rec-active');
+        micLabel.textContent = 'Ascult... (Stop)';
+
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+        mediaRecorder.onstop = async () => {
+          isRecording = false;
+          micBtn.classList.remove('rec-active');
+          micLabel.textContent = 'Vorbește';
+          stream.getTracks().forEach(t => t.stop());
+
+          try {
+            const blob = new Blob(chunks, { type: 'audio/webm' });
+            const arrayBuf = await blob.arrayBuffer();
+            const ctx = getAudioCtx();
+            const audioBuf = await ctx.decodeAudioData(arrayBuf);
+            const src = ctx.createBufferSource();
+            src.buffer = audioBuf;
+            src.playbackRate.value = Math.min(0.82, state.voicePitch || 0.78);
+
+            const bassFilter = ctx.createBiquadFilter();
+            bassFilter.type = 'lowshelf';
+            bassFilter.frequency.value = 180;
+            bassFilter.gain.value = 7;
+
+            src.connect(bassFilter);
+            bassFilter.connect(ctx.destination);
+            src.start();
+            animateMouthFor((audioBuf.duration / src.playbackRate.value) * 1000);
+            document.getElementById('speech-text').textContent = '🎙️ Andrei repetă ce i-ai spus cu vocea lui de bariton!';
+          } catch (err) {
+            speakMaleLine(`Te-am auzit, ${randomAffection()}! Ce voce dulce ai! ❤️`);
+          }
+        };
+
+        mediaRecorder.start();
+        setTimeout(() => { if (isRecording && mediaRecorder) mediaRecorder.stop(); }, 5000);
+      } catch (err) {
+        isRecording = false;
+        micBtn.classList.remove('rec-active');
+        micLabel.textContent = 'Vorbește';
+        speakMaleLine(`Permite accesul la microfon din browser sau apasă „Zice ceva”, ${randomAffection()}! 🎤`);
+      }
+    });
+
+    document.getElementById('btn-say-line').addEventListener('click', () => {
+      playSFX('pop');
+      triggerCharAnim('anim-bounce');
+      const line = DIALOGUE_LINES[Math.floor(Math.random() * DIALOGUE_LINES.length)]();
+      speakMaleLine(line);
+    });
+
+    /*************************************************************************
+     * 3. HUD, XP, PARTICULE & INTERACȚIUNI CU ANDREI
+     *************************************************************************/
+    function updateHUD() {
+      document.getElementById('hud-coins').textContent = state.coins;
+      document.getElementById('shop-coins').textContent = state.coins;
+      document.getElementById('hud-level-badge').textContent = `Nv. ${state.level}`;
+      document.getElementById('hud-xp-bar').style.width = `${state.xp}%`;
+
+      ['love', 'hunger', 'energy', 'hygiene'].forEach(k => {
+        const val = clamp(state.needs[k]);
+        state.needs[k] = val;
+        document.getElementById(`val-${k}`).textContent = `${val}%`;
+        document.getElementById(`bar-${k}`).style.width = `${val}%`;
+      });
+      saveState();
+    }
+
+    function gainXP(amount) {
+      state.xp += amount;
+      while (state.xp >= 100) {
+        state.xp -= 100;
+        state.level += 1;
+        state.coins += 100;
+        playSFX('heart');
+        spawnParticles('🎉', 6);
+        speakMaleLine(`Nivelul ${state.level}, ${randomAffection()}! Am primit +100 🪙 bonus!`);
+      }
+      updateHUD();
+    }
+
+    function spawnParticles(emoji, count = 4, falling = false) {
+      const layer = document.getElementById('effects-layer');
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = falling ? 'particle-fall' : 'particle-float';
+        el.textContent = emoji;
+        el.style.left = `${34 + Math.random() * 32}%`;
+        el.style.top = falling ? `${24 + Math.random() * 14}%` : `${40 + Math.random() * 18}%`;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+      }
+    }
+
+    function triggerCharAnim(cls) {
+      const char = document.getElementById('andrei-character');
+      char.classList.remove('anim-idle', 'anim-bounce', 'anim-tickle', 'anim-hug');
+      void char.offsetWidth;
+      char.classList.add(cls);
+      setTimeout(() => {
+        char.classList.remove(cls);
+        char.classList.add('anim-idle');
+      }, 850);
+    }
+
+    /* Clipit natural & urmărire ochi */
+    setInterval(() => {
+      if (state.isSleeping) return;
+      const open = document.getElementById('eyes-open');
+      const closed = document.getElementById('eyes-closed');
+      if (open && closed) {
+        open.classList.add('hidden');
+        closed.classList.remove('hidden');
+        setTimeout(() => {
+          if (!state.isSleeping) {
+            open.classList.remove('hidden');
+            closed.classList.add('hidden');
+          }
+        }, 150);
+      }
+    }, 3600);
+
+    document.getElementById('main-stage').addEventListener('pointermove', e => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 3.5;
+      const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2.8;
+      const pl = document.getElementById('pupil-left');
+      const pr = document.getElementById('pupil-right');
+      if (pl && pr) {
+        pl.setAttribute('cx', (114 + dx).toFixed(1));
+        pl.setAttribute('cy', (79 + dy).toFixed(1));
+        pr.setAttribute('cx', (146 + dx).toFixed(1));
+        pr.setAttribute('cy', (79 + dy).toFixed(1));
+      }
+    });
+
+    /* Mângâiat pe cap, gâdilat pe trunchi, îmbrățișare la apăsare lungă */
+    let pressTimer = null;
+    let longPressed = false;
+    const andreiEl = document.getElementById('andrei-character');
+
+    andreiEl.addEventListener('pointerdown', () => {
+      longPressed = false;
+      pressTimer = setTimeout(() => {
+        longPressed = true;
+        playSFX('heart');
+        triggerCharAnim('anim-hug');
+        spawnParticles('🤗', 4);
+        spawnParticles('❤️', 5);
+        state.needs.love = clamp(state.needs.love + 12);
+        gainXP(10);
+        speakMaleLine(`Cea mai caldă îmbrățișare pentru tine, ${randomAffection()}! 🤗❤️`);
+      }, 550);
+    });
+    andreiEl.addEventListener('pointerup', () => clearTimeout(pressTimer));
+    andreiEl.addEventListener('pointerleave', () => clearTimeout(pressTimer));
+
+    document.getElementById('head-group').addEventListener('click', () => {
+      if (longPressed) return;
+      if (state.isSleeping) setSleepMode(false);
+      playSFX('heart');
+      triggerCharAnim('anim-bounce');
+      spawnParticles('❤️', 5);
+      state.needs.love = clamp(state.needs.love + 6);
+      gainXP(5);
+      speakMaleLine(`Mersi pentru mângâieri, ${randomAffection()}! Îmi place când mă alinti! 🥰`);
+    });
+
+    document.getElementById('hit-belly').addEventListener('click', () => {
+      if (longPressed) return;
+      if (state.isSleeping) setSleepMode(false);
+      playSFX('pop');
+      triggerCharAnim('anim-tickle');
+      spawnParticles('😂', 4);
+      state.needs.love = clamp(state.needs.love + 5);
+      gainXP(5);
+      speakMaleLine(`Hahaha, nu mă gâdila acolo, ${randomAffection()}! 😂❤️`);
+    });
+
+    document.getElementById('btn-pet-living').addEventListener('click', () => {
+      playSFX('heart');
+      triggerCharAnim('anim-hug');
+      spawnParticles('💖', 6);
+      state.needs.love = clamp(state.needs.love + 10);
+      gainXP(8);
+      speakMaleLine(`Te iubesc enorm, ${randomAffection()}! Ești totul pentru mine! 💖`);
+    });
+
+    /*************************************************************************
+     * 4. BUCĂTĂRIE (12 PREPARATE) & BAIE / FRIZERIE (TUNS PROGRESIV)
+     *************************************************************************/
+    const FOODS = [
+      { id: 'shaorma', name: 'Shaorma', icon: '🌯', hunger: 28, love: 8 },
+      { id: 'clatite', name: 'Clătite Nutella', icon: '🥞', hunger: 18, love: 12 },
+      { id: 'ciorba', name: 'Ciorbă Rădăuțeană', icon: '🍲', hunger: 25, love: 6 },
+      { id: 'burger', name: 'Burger Dublu', icon: '🍔', hunger: 26, love: 7 },
+      { id: 'pizza', name: 'Pizza', icon: '🍕', hunger: 24, love: 7 },
+      { id: 'paste', name: 'Paste Carbonara', icon: '🍝', hunger: 24, love: 8 },
+      { id: 'mici', name: 'Mici cu Muștar', icon: '🌭', hunger: 22, love: 9 },
+      { id: 'papanasi', name: 'Papanași', icon: '🍩', hunger: 16, love: 14 },
+      { id: 'sushi', name: 'Sushi', icon: '🍣', hunger: 18, love: 8 },
+      { id: 'salata', name: 'Salată Caesar', icon: '🥗', hunger: 16, love: 5 },
+      { id: 'espresso', name: 'Espresso Dublu', icon: '☕', hunger: 6, love: 6, energy: 18 },
+      { id: 'shake', name: 'Shake Proteic', icon: '🥤', hunger: 14, love: 7, energy: 15 }
+    ];
+
+    function renderKitchenFoods() {
+      const box = document.getElementById('food-carousel');
+      box.innerHTML = '';
+      FOODS.forEach(f => {
+        const btn = document.createElement('button');
+        btn.className = 'toy-btn shrink-0 bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-1.5 flex flex-col items-center min-w-[66px]';
+        btn.innerHTML = `<span class="text-xl leading-none">${f.icon}</span><span class="text-[10px] font-extrabold text-slate-800 mt-1 whitespace-nowrap">${f.name}</span>`;
+        btn.addEventListener('click', () => feedAndrei(f));
+        box.appendChild(btn);
+      });
+    }
+
+    function feedAndrei(food) {
+      const fly = document.createElement('div');
+      fly.className = 'food-fly';
+      fly.textContent = food.icon;
+      document.getElementById('effects-layer').appendChild(fly);
+      setTimeout(() => fly.remove(), 660);
+
+      setTimeout(() => {
+        playSFX('eat');
+        animateMouthFor(750);
+        triggerCharAnim('anim-bounce');
+        state.needs.hunger = clamp(state.needs.hunger + food.hunger);
+        state.needs.love = clamp(state.needs.love + food.love);
+        if (food.energy) state.needs.energy = clamp(state.needs.energy + food.energy);
+        gainXP(8);
+        speakMaleLine(`Mmm, ce bună e ${food.name}, ${randomAffection()}! Gătești genial! 😋❤️`);
+      }, 450);
+    }
+
+    /* Baie & Frizerie */
+    let bubbleNodes = [];
+    document.getElementById('btn-bath-soap').addEventListener('click', () => {
+      playSFX('pop');
+      const layer = document.getElementById('effects-layer');
+      for (let i = 0; i < 8; i++) {
+        const b = document.createElement('div');
+        b.textContent = '🫧';
+        b.style.position = 'absolute';
+        b.style.fontSize = `${18 + Math.random() * 14}px`;
+        b.style.left = `${36 + Math.random() * 28}%`;
+        b.style.top = `${32 + Math.random() * 38}%`;
+        layer.appendChild(b);
+        bubbleNodes.push(b);
+      }
+      state.needs.hygiene = clamp(state.needs.hygiene + 8);
+      updateHUD();
+      speakMaleLine(`Plin de clăbuci, ${randomAffection()}! Acum dă drumul la duș! 🧼`);
+    });
+
+    document.getElementById('btn-bath-shower').addEventListener('click', () => {
+      playSFX('pop');
+      spawnParticles('💧', 10, true);
+      bubbleNodes.forEach(b => b.remove());
+      bubbleNodes = [];
+      state.needs.hygiene = clamp(state.needs.hygiene + 22);
+      gainXP(8);
+      triggerCharAnim('anim-bounce');
+      speakMaleLine(`Proaspăt și curat ca nou, ${randomAffection()}! 🚿✨`);
+    });
+
+    document.getElementById('btn-bath-teeth').addEventListener('click', () => {
+      playSFX('heart');
+      spawnParticles('✨', 6);
+      state.needs.hygiene = clamp(state.needs.hygiene + 12);
+      gainXP(6);
+      speakMaleLine(`Zâmbet strălucitor pentru tine, ${randomAffection()}! 😁✨`);
+    });
+
+    document.getElementById('btn-bath-clipper').addEventListener('click', () => {
+      playSFX('clipper');
+      triggerCharAnim('anim-tickle');
+      if (state.hairLength > 0) {
+        state.hairLength -= 1;
+        spawnParticles('✂️', 4, true);
+        spawnParticles('〰️', 5, true);
+        applyAppearance();
+        gainXP(10);
+        const labels = ['buzz cut', 'fade scurt', 'tuns scurt lejer', 'bucle bogate'];
+        speakMaleLine(`Bzzz! M-ai tuns (${labels[state.hairLength]}), ${randomAffection()}! Cum îmi stă? ✂️😎`);
+      } else {
+        speakMaleLine(`Deja m-ai tuns scurt de tot, ${randomAffection()}! Apasă „Bucle” ca să-mi crească părul la loc! 😅`);
+      }
+    });
+
+    document.getElementById('btn-bath-growhair').addEventListener('click', () => {
+      playSFX('heart');
+      state.hairLength = 3;
+      applyAppearance();
+      spawnParticles('✨', 6);
+      speakMaleLine(`Mi-au crescut buclele la loc, ${randomAffection()}! Exact ca în poza noastră! 😍`);
+    });
+
+    /* Dormitor */
+    function setSleepMode(sleep) {
+      state.isSleeping = sleep;
+      const veil = document.getElementById('bedroom-night-veil');
+      if (veil) veil.classList.toggle('hidden', !(sleep && state.room === 'bedroom'));
+
+      const open = document.getElementById('eyes-open');
+      const closed = document.getElementById('eyes-closed');
+      if (open && closed) {
+        open.classList.toggle('hidden', sleep);
+        closed.classList.toggle('hidden', !sleep);
+      }
+      document.getElementById('lamp-icon').textContent = sleep ? '🌑' : '💡';
+      document.getElementById('lamp-label').textContent = sleep ? 'Aprinde becul' : 'Stinge becul';
+      document.getElementById('btn-sleep-action').textContent = sleep ? '☀️ Trezește-l' : '🌙 Culcă-l';
+      document.getElementById('bedroom-status-text').textContent = sleep
+        ? 'Andrei doarme și își încarcă energia... 💤'
+        : 'Andrei e treaz. Stinge becul ca să doarmă!';
+      saveState();
+    }
+
+    document.getElementById('btn-toggle-lamp').addEventListener('click', () => {
+      playSFX('pop');
+      setSleepMode(!state.isSleeping);
+      if (state.isSleeping) speakMaleLine(`Noapte bună, ${randomAffection()}... Zzz 💤❤️`);
+      else speakMaleLine(`Neața, ${randomAffection()}! Sunt plin de energie! ☀️`);
+    });
+    document.getElementById('btn-sleep-action').addEventListener('click', () => document.getElementById('btn-toggle-lamp').click());
+
+    setInterval(() => {
+      if (state.isSleeping) {
+        state.needs.energy = clamp(state.needs.energy + 4);
+        spawnParticles('💤', 1);
+      } else {
+        state.needs.hunger = clamp(state.needs.hunger - 1);
+        state.needs.energy = clamp(state.needs.energy - 1);
+      }
+      updateHUD();
+    }, 12000);
+
+    /*************************************************************************
+     * 5. MOBILIER MULTI-STRAT DETALIAT ÎN TOATE CELE 4 CAMERE (SVG)
+     *************************************************************************/
+    function renderAllRoomsSVG() {
+      const f = state.furniture;
+
+      /* ---------------- 1. SUFRAGERIE ---------------- */
+      const winSky = ['#7dd3fc', '#fb923c', '#0f172a'][f.living.window];
+      const winSun = ['#fef08a', '#fde047', '#fef9c3'][f.living.window];
+      const sofaMain = ['#475569', '#1e3a8a', '#9a3412'][f.living.sofa];
+      const sofaAccent = ['#64748b', '#2563eb', '#c2410c'][f.living.sofa];
+      const deskRgb = ['#38bdf8', '#ec4899', '#22c55e'][f.living.desk];
+
+      const livingWindowView = f.living.window === 2
+        ? `<circle cx="132" cy="56" r="10" fill="#fef08a"/><rect x="28" y="108" width="142" height="36" fill="#0284c7"/><path d="M28,118 Q64,113 100,118 T170,118" stroke="#38bdf8" stroke-width="2" fill="none"/>`
+        : f.living.window === 1
+        ? `<circle cx="134" cy="58" r="13" fill="${winSun}"/><polygon points="28,144 74,72 122,144" fill="#334155"/><polygon points="74,72 90,98 75,92 60,100" fill="#f8fafc"/><polygon points="94,144 138,64 170,144" fill="#1e293b"/>`
+        : `<circle cx="136" cy="56" r="13" fill="${winSun}"/><polygon points="28,144 78,84 126,144" fill="#15803d"/><polygon points="92,144 138,76 170,144" fill="#166534"/>`;
+
+      const livingDeskSvg = f.living.desk === 2
+        ? `<ellipse cx="322" cy="145" rx="78" ry="38" fill="${deskRgb}" opacity="0.22"/>
+           <rect x="242" y="106" width="44" height="36" rx="4" fill="#090d16" stroke="${deskRgb}" stroke-width="2.5"/>
+           <rect x="291" y="100" width="60" height="42" rx="4" fill="#090d16" stroke="${deskRgb}" stroke-width="3"/>
+           <text x="321" y="124" text-anchor="middle" fill="${deskRgb}" font-family="monospace" font-size="9">&lt;PRO_DEV/&gt;</text>
+           <rect x="356" y="106" width="44" height="36" rx="4" fill="#090d16" stroke="${deskRgb}" stroke-width="2.5"/>
+           <rect x="234" y="176" width="174" height="12" rx="4" fill="#1e293b"/>
+           <line x1="236" y1="188" x2="406" y2="188" stroke="${deskRgb}" stroke-width="3"/>`
+        : f.living.desk === 1
+        ? `<ellipse cx="322" cy="145" rx="64" ry="32" fill="${deskRgb}" opacity="0.18"/>
+           <rect x="255" y="105" width="58" height="40" rx="5" fill="#0f172a" stroke="${deskRgb}" stroke-width="2.8"/>
+           <text x="284" y="128" text-anchor="middle" fill="${deskRgb}" font-family="monospace" font-size="10">&lt;IT/&gt;</text>
+           <rect x="320" y="109" width="54" height="36" rx="5" fill="#0f172a" stroke="${deskRgb}" stroke-width="2.4"/>
+           <rect x="246" y="176" width="154" height="12" rx="4" fill="#334155"/>`
+        : `<rect x="286" y="122" width="58" height="36" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+           <rect x="276" y="158" width="78" height="6" rx="2" fill="#94a3b8"/>
+           <rect x="255" y="176" width="140" height="12" rx="4" fill="#78350f"/>`;
+
+      const livingDecorSvg = f.living.decor === 2
+        ? `<rect x="184" y="64" width="56" height="36" rx="6" fill="#0284c7" stroke="#1e293b" stroke-width="3"/><text x="212" y="88" text-anchor="middle" font-size="16">🐠🫧</text>`
+        : f.living.decor === 1
+        ? `<rect x="186" y="54" width="50" height="58" rx="4" fill="#78350f"/><rect x="191" y="62" width="40" height="4" fill="#fbbf24"/><rect x="191" y="80" width="40" height="4" fill="#38bdf8"/><rect x="191" y="98" width="40" height="4" fill="#f43f5e"/>`
+        : `<ellipse cx="210" cy="365" rx="95" ry="20" fill="#fda4af" opacity="0.5"/><text x="194" y="92" font-size="28">🪴</text>`;
+
+      document.getElementById('svg-living-room').innerHTML = `
+        <defs>
+          <linearGradient id="livWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fdf2f8"/><stop offset="100%" stop-color="#f5d0fe"/></linearGradient>
+          <linearGradient id="livFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+        </defs>
+        <rect width="420" height="325" fill="url(#livWall)"/>
+        <rect y="315" width="420" height="12" fill="#ffffff" opacity="0.8"/>
+        <rect y="325" width="420" height="235" fill="url(#livFloor)"/>
+        <rect x="28" y="34" width="142" height="110" rx="10" fill="${winSky}" stroke="#ffffff" stroke-width="5"/>
+        ${livingWindowView}
+        <line x1="99" y1="34" x2="99" y2="144" stroke="#ffffff" stroke-width="4"/>
+        <path d="M18,28 L38,28 L34,154 L14,154 Z" fill="#f472b6" opacity="0.85"/>
+        <path d="M160,28 L180,28 L184,154 L164,154 Z" fill="#f472b6" opacity="0.85"/>
+        ${livingDecorSvg}
+        ${livingDeskSvg}
+        <rect x="262" y="188" width="10" height="112" fill="#1e293b"/>
+        <rect x="378" y="188" width="10" height="112" fill="#1e293b"/>
+        <ellipse cx="95" cy="316" rx="84" ry="11" fill="rgba(0,0,0,0.25)"/>
+        <rect x="18" y="232" width="154" height="64" rx="16" fill="${sofaMain}"/>
+        <rect x="14" y="264" width="162" height="38" rx="12" fill="${sofaAccent}"/>
+        <rect x="30" y="242" width="28" height="24" rx="7" fill="#fef3c7" transform="rotate(-8 44 254)"/>
+        <rect x="128" y="242" width="28" height="24" rx="7" fill="#fbcfe8" transform="rotate(8 142 254)"/>
+        <rect x="26" y="302" width="9" height="12" rx="2" fill="#1e293b"/>
+        <rect x="155" y="302" width="9" height="12" rx="2" fill="#1e293b"/>
+      `;
+
+      /* ---------------- 2. BUCĂTĂRIE ---------------- */
+      const cabColor = ['#d97706', '#f8fafc', '#1e293b'][f.kitchen.counter];
+      const topColor = ['#78350f', '#e2e8f0', '#475569'][f.kitchen.counter];
+      document.getElementById('svg-kitchen-room').innerHTML = `
+        <defs>
+          <linearGradient id="kitWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffbeb"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+          <linearGradient id="kitFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></linearGradient>
+        </defs>
+        <rect width="420" height="325" fill="url(#kitWall)"/>
+        <rect y="315" width="420" height="12" fill="#ffffff" opacity="0.75"/>
+        <rect y="325" width="420" height="235" fill="url(#kitFloor)"/>
+        <rect x="22" y="36" width="176" height="76" rx="10" fill="${cabColor}" stroke="#94a3b8" stroke-width="2.5"/>
+        <line x1="110" y1="36" x2="110" y2="112" stroke="#94a3b8" stroke-width="2.5"/>
+        <line x1="255" y1="0" x2="255" y2="48" stroke="#1e293b" stroke-width="3"/>
+        <path d="M235,64 Q255,42 275,64 Z" fill="#f59e0b"/>
+        <text x="234" y="108" font-size="26">${['🌿', '🕰️', '☕'][f.kitchen.decor]}</text>
+        <rect x="306" y="46" width="90" height="218" rx="12" fill="${['#f8fafc', '#cbd5e1', '#0f172a'][f.kitchen.appliances]}" stroke="#64748b" stroke-width="3"/>
+        <line x1="306" y1="130" x2="396" y2="130" stroke="#64748b" stroke-width="2.5"/>
+        <rect x="316" y="75" width="6" height="35" rx="3" fill="#94a3b8"/>
+        <rect x="316" y="150" width="6" height="45" rx="3" fill="#94a3b8"/>
+        <ellipse cx="98" cy="316" rx="84" ry="10" fill="rgba(0,0,0,0.24)"/>
+        <rect x="18" y="228" width="162" height="84" rx="10" fill="${cabColor}" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="12" y="220" width="174" height="12" rx="5" fill="${topColor}"/>
+        <rect x="275" y="266" width="118" height="10" rx="4" fill="${['#b45309', '#f8fafc', '#1e293b'][f.kitchen.table]}"/>
+        <rect x="328" y="276" width="12" height="40" fill="#475569"/>
+        ${f.kitchen.table === 2 ? `<text x="324" y="262" font-size="20">🕯️🍷</text>` : `<text x="326" y="262" font-size="18">🥐</text>`}
+      `;
+
+      /* ---------------- 3. BAIE ---------------- */
+      const wallTop = ['#e0f2fe', '#d1fae5', '#1e293b'][f.bath.tiles];
+      const wallBot = ['#bae6fd', '#a7f3d0', '#0f172a'][f.bath.tiles];
+      const mirrorFrame = ['#ffffff', '#38bdf8', '#facc15'][f.bath.vanity];
+      document.getElementById('svg-bath-room').innerHTML = `
+        <defs>
+          <linearGradient id="bathWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${wallTop}"/><stop offset="100%" stop-color="${wallBot}"/></linearGradient>
+        </defs>
+        <rect width="420" height="325" fill="url(#bathWall)"/>
+        <rect y="325" width="420" height="235" fill="#0284c7"/>
+        <rect x="28" y="38" width="116" height="94" rx="18" fill="#bae6fd" stroke="${mirrorFrame}" stroke-width="5"/>
+        <line x1="48" y1="54" x2="72" y2="86" stroke="#ffffff" stroke-width="3" opacity="0.6"/>
+        <rect x="34" y="182" width="104" height="16" rx="6" fill="#f8fafc"/>
+        <rect x="52" y="198" width="68" height="95" rx="8" fill="#0369a1"/>
+        <text x="188" y="88" font-size="28">${['🪴', '🕯️', '🧴'][f.bath.decor]}</text>
+        <ellipse cx="315" cy="316" rx="82" ry="10" fill="rgba(0,0,0,0.25)"/>
+        ${f.bath.tub === 1
+          ? `<rect x="242" y="110" width="148" height="198" rx="12" fill="rgba(255,255,255,0.22)" stroke="#38bdf8" stroke-width="3.5"/><text x="295" y="150" font-size="22">🚿💧</text>`
+          : `<path d="M236,228 L394,228 L380,304 L250,304 Z" fill="#ffffff" stroke="${f.bath.tub === 2 ? '#38bdf8' : '#94a3b8'}" stroke-width="3.5"/>
+             ${f.bath.tub === 2 ? `<rect x="246" y="294" width="138" height="6" rx="3" fill="#38bdf8"/>` : ''}`}
+      `;
+
+      /* ---------------- 4. DORMITOR ---------------- */
+      const bedHead = ['#4f46e5', '#be123c', '#0f766e'][f.bedroom.bed];
+      const bedDuvet = ['#818cf8', '#fb7185', '#2dd4bf'][f.bedroom.bed];
+      document.getElementById('svg-bedroom-room').innerHTML = `
+        <defs>
+          <linearGradient id="bedWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5f3ff"/><stop offset="100%" stop-color="#ddd6fe"/></linearGradient>
+          <linearGradient id="bedFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#3b0764"/></linearGradient>
+        </defs>
+        <rect width="420" height="325" fill="url(#bedWall)"/>
+        <rect y="315" width="420" height="12" fill="#ffffff" opacity="0.75"/>
+        <rect y="325" width="420" height="235" fill="url(#bedFloor)"/>
+        <ellipse cx="210" cy="390" rx="135" ry="28" fill="#c4b5fd" opacity="0.55"/>
+        <text x="195" y="84" font-size="26">${['✨', '🖼️', '🌙'][f.bedroom.decor]}</text>
+        <ellipse cx="105" cy="316" rx="88" ry="11" fill="rgba(0,0,0,0.28)"/>
+        <rect x="20" y="196" width="170" height="54" rx="12" fill="${bedHead}"/>
+        ${f.bedroom.bed === 2 ? `<line x1="24" y1="130" x2="24" y2="210" stroke="#facc15" stroke-width="4"/><line x1="186" y1="130" x2="186" y2="210" stroke="#facc15" stroke-width="4"/><line x1="20" y1="132" x2="190" y2="132" stroke="#facc15" stroke-width="4"/>` : ''}
+        <rect x="32" y="218" width="64" height="26" rx="9" fill="#ffffff"/>
+        <rect x="108" y="218" width="64" height="26" rx="9" fill="#ffffff"/>
+        <rect x="16" y="242" width="178" height="68" rx="14" fill="${bedDuvet}"/>
+        <path d="M16,258 Q105,270 194,258" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.6"/>
+        <rect x="200" y="256" width="54" height="54" rx="8" fill="${['#92400e', '#f8fafc', '#1e293b'][f.bedroom.nightstand]}"/>
+        <rect x="288" y="64" width="106" height="236" rx="12" fill="${['#78350f', '#f8fafc', '#1e293b'][f.bedroom.dresser]}" stroke="#cbd5e1" stroke-width="2.5"/>
+        ${f.bedroom.dresser === 1 ? `<rect x="304" y="82" width="74" height="175" rx="8" fill="#e0f2fe" opacity="0.8"/>` : ''}
+      `;
+    }
+
+    function applyAppearance() {
+      const excPreset = state.excursion ? EXCURSIONS[state.excursion] : null;
+      const outfit = excPreset ? excPreset.outfit : state.equippedOutfit;
+      const acc = excPreset ? excPreset.acc : state.equippedAccessory;
+
+      OUTFITS.forEach(o => {
+        const el = document.getElementById(`outfit-${o.id}`);
+        if (el) el.classList.toggle('hidden', outfit !== o.id);
+      });
+
+      const activeO = OUTFITS.find(o => o.id === outfit) || OUTFITS[0];
+      document.getElementById('legs-bare').classList.toggle('hidden', !!activeO.longPants);
+      document.getElementById('legs-long').classList.toggle('hidden', !activeO.longPants);
+      if (activeO.longPants) {
+        document.getElementById('long-pants-path').setAttribute('fill', activeO.pantsColor || '#1e293b');
+      }
+
+      ACCESSORIES.forEach(a => {
+        const el = document.getElementById(`acc-${a.id}`);
+        if (el) el.classList.toggle('hidden', acc !== a.id);
+      });
+
+      [0, 1, 2, 3].forEach(len => {
+        const hEl = document.getElementById(`hair-layer-${len}`);
+        if (hEl) hEl.classList.toggle('hidden', state.hairLength !== len);
+      });
+
+      const isMountain = state.excursion === 'macin' || state.excursion === 'bucegi';
+      document.getElementById('exc-strap-l').classList.toggle('hidden', !isMountain);
+      document.getElementById('exc-strap-r').classList.toggle('hidden', !isMountain);
+      document.getElementById('exc-pole').classList.toggle('hidden', !isMountain);
+
+      renderAllRoomsSVG();
+    }
+
+    /*************************************************************************
+     * 6. NAVIGARE CAMERE & MODALE
+     *************************************************************************/
+    function switchRoom(room) {
+      if (state.excursion) exitExcursion(false);
+      if (state.isSleeping && room !== 'bedroom') setSleepMode(false);
+      state.room = room;
+
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        const active = tab.dataset.tab === room;
+        tab.classList.toggle('bg-pink-100', active);
+        tab.classList.toggle('text-pink-800', active);
+        tab.classList.toggle('text-slate-600', !active);
+      });
+
+      ['living', 'kitchen', 'bathroom', 'bedroom'].forEach(r => {
+        document.getElementById(`decor-${r}`).classList.toggle('hidden', r !== room);
+        document.getElementById(`panel-${r}`).classList.toggle('hidden', r !== room);
+      });
+      document.getElementById('decor-excursion').classList.add('hidden');
+      document.getElementById('panel-excursion').classList.add('hidden');
+      document.getElementById('bottom-nav').classList.remove('hidden');
+      saveState();
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSFX('pop');
+        const tab = btn.dataset.tab;
+        if (['living', 'kitchen', 'bathroom', 'bedroom'].includes(tab)) {
+          switchRoom(tab);
+        } else if (tab === 'excursions') {
+          openExcursionModal();
+        } else if (tab === 'games') {
+          openGamesModal();
+        } else if (tab === 'shop') {
+          openShopModal();
+        }
+      });
+    });
+
+    /*************************************************************************
+     * 7. PEISAJE EXTERIOARE DETALIATE (EXCURSII & ALBUM FOTO POLAROID)
+     *************************************************************************/
+    const EXCURSIONS = {
+      macin: {
+        title: 'Munții Măcinului – Vf. Țuțuiatu',
+        emojis: '🏔️👦🏻🥾',
+        caption: 'Priveliște superbă de pe Vf. Țuțuiatu alături de tine, bebe! ❤️',
+        cardGrad: 'from-amber-300 via-emerald-300 to-emerald-800',
+        outfit: 'sport-black',
+        acc: null,
+        momentIcon: '🏔️',
+        momentLabel: 'Admiră priveliștea',
+        momentLines: [
+          'Uite ce priveliște peste Dobrogea, bebe! Ești cea mai frumoasă parte din ea! ❤️',
+          'Am urcat până pe Vf. Țuțuiatu printre stâncile de granit și flori de munte, iubire! 🏔️🌼'
+        ],
+        sceneSvg: `
+          <defs>
+            <linearGradient id="macinSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="55%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>
+            <linearGradient id="macinGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#65a30d"/><stop offset="100%" stop-color="#365314"/></linearGradient>
+          </defs>
+          <rect width="420" height="340" fill="url(#macinSky)"/>
+          <circle cx="345" cy="74" r="30" fill="#fef08a" opacity="0.9"/>
+          <circle cx="345" cy="74" r="46" fill="#fef08a" opacity="0.25"/>
+          <polygon points="-20,330 85,145 215,330" fill="#15803d"/>
+          <polygon points="135,330 285,105 440,330" fill="#166534"/>
+          <polygon points="255,135 285,105 318,142 292,155" fill="#94a3b8"/>
+          <rect y="325" width="420" height="235" fill="url(#macinGrass)"/>
+          <path d="M165,560 Q220,430 205,325 L235,325 Q265,430 275,560 Z" fill="#d97706" opacity="0.55"/>
+          <polygon points="18,385 45,342 82,354 92,392" fill="#78716c"/>
+          <text x="335" y="405" font-size="24">🌼🐢</text>
+        `,
+        miniSvg: `<svg viewBox="0 0 200 120" class="w-full h-full"><rect width="200" height="120" fill="#7dd3fc"/><circle cx="165" cy="24" r="12" fill="#fef08a"/><polygon points="0,85 55,25 115,85" fill="#15803d"/><polygon points="75,85 140,18 200,85" fill="#166534"/><rect y="82" width="200" height="38" fill="#4d7c0f"/><text x="100" y="96" text-anchor="middle" font-size="28">👦🏻🎒🏔️</text></svg>`
+      },
+      bucegi: {
+        title: 'Munții Bucegi – Babele & Caraiman',
+        emojis: '⛰️👦🏻🔥',
+        caption: 'Aer tare de munte la Babele și Caraiman alături de tine! ✨',
+        cardGrad: 'from-indigo-400 via-sky-300 to-slate-700',
+        outfit: 'denim-jacket',
+        acc: 'cap',
+        momentIcon: '🔥',
+        momentLabel: 'Foc de tabără',
+        momentLines: [
+          'Am aprins focul de tabără lângă Babele ca să ne încălzim, frumoaso! 🔥❤️',
+          'Ce priveliște spectaculoasă spre Crucea Caraiman, scumpo! ⛰️🌲'
+        ],
+        sceneSvg: `
+          <defs>
+            <linearGradient id="bucSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#93c5fd"/></linearGradient>
+          </defs>
+          <rect width="420" height="340" fill="url(#bucSky)"/>
+          <polygon points="-25,330 115,78 255,330" fill="#334155"/>
+          <polygon points="115,78 156,146 118,132 82,150" fill="#f8fafc"/>
+          <polygon points="175,330 315,68 445,330" fill="#1e293b"/>
+          <line x1="315" y1="46" x2="315" y2="68" stroke="#f8fafc" stroke-width="3"/>
+          <line x1="307" y1="53" x2="323" y2="53" stroke="#f8fafc" stroke-width="3"/>
+          <polygon points="15,330 42,235 69,330" fill="#064e3b"/>
+          <polygon points="55,330 85,220 115,330" fill="#065f46"/>
+          <polygon points="325,330 358,225 391,330" fill="#064e3b"/>
+          <rect y="325" width="420" height="235" fill="#14532d"/>
+          <rect x="334" y="295" width="16" height="32" fill="#78716c"/>
+          <ellipse cx="342" cy="292" rx="26" ry="11" fill="#57534e"/>
+          <text x="48" y="405" font-size="34">🔥</text>
+        `,
+        miniSvg: `<svg viewBox="0 0 200 120" class="w-full h-full"><rect width="200" height="120" fill="#3b82f6"/><polygon points="0,85 60,18 125,85" fill="#334155"/><polygon points="60,18 82,48 60,42 40,50" fill="#fff"/><rect y="82" width="200" height="38" fill="#14532d"/><text x="100" y="96" text-anchor="middle" font-size="28">👦🏻🔥⛰️</text></svg>`
+      },
+      dunare: {
+        title: 'Malul Dunării',
+        emojis: '🎣👦🏻🌅',
+        caption: 'Apus de poveste pe Dunăre cu ponton și lansetă, pui! 🌊',
+        cardGrad: 'from-orange-400 via-amber-200 to-sky-700',
+        outfit: 'fishing-vest',
+        acc: 'fisherhat',
+        momentIcon: '🪨',
+        momentLabel: 'Aruncă pietricele',
+        momentLines: [
+          'Uite cum sare piatra pe apa Dunării la apus, bebe! 🌊🌅',
+          'Aici pe malul Dunării mă relaxez cel mai tare când ești lângă mine, Corina! 🎣'
+        ],
+        sceneSvg: `
+          <defs>
+            <linearGradient id="dunSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="55%" stop-color="#fde047"/><stop offset="100%" stop-color="#fef08a"/></linearGradient>
+            <linearGradient id="dunRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
+          </defs>
+          <rect width="420" height="255" fill="url(#dunSky)"/>
+          <circle cx="210" cy="220" r="46" fill="#fef9c3"/>
+          <polygon points="0,255 95,195 215,255" fill="#365314" opacity="0.7"/>
+          <rect y="250" width="420" height="145" fill="url(#dunRiver)"/>
+          <ellipse cx="210" cy="276" rx="68" ry="6" fill="#fde047" opacity="0.5"/>
+          <ellipse cx="210" cy="306" rx="46" ry="5" fill="#fde047" opacity="0.35"/>
+          <rect y="385" width="420" height="175" fill="#3f6212"/>
+          <rect x="285" y="340" width="135" height="16" rx="3" fill="#78350f"/>
+          <rect x="305" y="356" width="8" height="36" fill="#451a03"/>
+          <rect x="365" y="356" width="8" height="36" fill="#451a03"/>
+          <text x="335" y="336" font-size="28">🎣</text>
+        `,
+        miniSvg: `<svg viewBox="0 0 200 120" class="w-full h-full"><rect width="200" height="65" fill="#fb923c"/><circle cx="100" cy="58" r="18" fill="#fef9c3"/><rect y="65" width="200" height="32" fill="#0284c7"/><rect y="95" width="200" height="25" fill="#3f6212"/><text x="100" y="96" text-anchor="middle" font-size="28">👦🏻🎣🌅</text></svg>`
+      },
+      mare: {
+        title: 'Plaja Mării Negre',
+        emojis: '🏖️👦🏻🕶️',
+        caption: 'Valuri turcoaz, nisip auriu și cea mai frumoasă vacanță! ☀️',
+        cardGrad: 'from-cyan-400 via-sky-200 to-amber-300',
+        outfit: 'tank-gym',
+        acc: 'sunglasses',
+        momentIcon: '🌊',
+        momentLabel: 'Intră în valuri',
+        momentLines: [
+          'Apa Mării Negre e perfectă azi, frumoaso! Hai să înotăm împreună! 🌊☀️',
+          'Suntem cel mai tare cuplu de pe tot litoralul, bebe! 😎❤️'
+        ],
+        sceneSvg: `
+          <defs>
+            <linearGradient id="seaSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient>
+            <linearGradient id="seaWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient>
+            <linearGradient id="seaSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+          </defs>
+          <rect width="420" height="245" fill="url(#seaSky)"/>
+          <circle cx="350" cy="66" r="28" fill="#fde047"/>
+          <rect y="240" width="420" height="95" fill="url(#seaWater)"/>
+          <path d="M0,334 Q52,326 105,334 T210,334 T315,334 T420,334" stroke="#ffffff" stroke-width="4.5" fill="none"/>
+          <rect y="335" width="420" height="225" fill="url(#seaSand)"/>
+          <line x1="66" y1="255" x2="66" y2="395" stroke="#78350f" stroke-width="5"/>
+          <path d="M16,262 Q66,210 116,262 Z" fill="#ef4444"/>
+          <path d="M42,262 Q66,214 90,262 Z" fill="#ffffff"/>
+          <text x="325" y="405" font-size="30">🏐🐚</text>
+        `,
+        miniSvg: `<svg viewBox="0 0 200 120" class="w-full h-full"><rect width="200" height="60" fill="#38bdf8"/><rect y="60" width="200" height="25" fill="#06b6d4"/><rect y="83" width="200" height="37" fill="#fde68a"/><text x="100" y="96" text-anchor="middle" font-size="28">👦🏻🕶️🏖️</text></svg>`
+      },
+      romantic: {
+        title: 'Seară Romantică',
+        emojis: '🕯️👦🏻🌹',
+        caption: 'Sub cerul plin de stele și luminițe, doar noi doi, iubita mea! 💖',
+        cardGrad: 'from-indigo-900 via-purple-800 to-pink-700',
+        outfit: 'suit-slim',
+        acc: 'watch',
+        momentIcon: '🤝',
+        momentLabel: 'Ține-l de mână',
+        momentLines: [
+          'Când te țin de mână sub stele, timpul parcă stă pe loc, iubirea mea! 💖✨',
+          'Ești cea mai frumoasă poveste din viața mea, Corina! Te iubesc infinit! 🌹'
+        ],
+        sceneSvg: `
+          <defs>
+            <linearGradient id="romSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050814"/><stop offset="55%" stop-color="#311042"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient>
+          </defs>
+          <rect width="420" height="335" fill="url(#romSky)"/>
+          <circle cx="342" cy="70" r="24" fill="#fef9c3"/>
+          <circle cx="332" cy="64" r="21" fill="#050814"/>
+          <text x="58" y="75" font-size="16">✨</text><text x="172" y="54" font-size="18">⭐</text><text x="255" y="92" font-size="14">✨</text>
+          <path d="M0,120 Q210,165 420,120" stroke="#facc15" stroke-width="2" fill="none"/>
+          <circle cx="65" cy="133" r="6" fill="#fde047"/><circle cx="145" cy="145" r="6" fill="#f472b6"/>
+          <circle cx="275" cy="145" r="6" fill="#fde047"/><circle cx="355" cy="133" r="6" fill="#f472b6"/>
+          <rect y="275" width="420" height="60" fill="#1e1b4b"/>
+          <rect y="330" width="420" height="230" fill="#0f172a"/>
+          <rect y="325" width="420" height="8" fill="#facc15" opacity="0.6"/>
+          <text x="318" y="388" font-size="28">🕯️🌹</text>
+        `,
+        miniSvg: `<svg viewBox="0 0 200 120" class="w-full h-full"><rect width="200" height="120" fill="#1e1b4b"/><circle cx="165" cy="24" r="10" fill="#fef9c3"/><text x="100" y="92" text-anchor="middle" font-size="28">👦🏻🌹🕯️</text></svg>`
+      }
+    };
+
+    let selectedDestKey = 'macin';
+    let lightboxIdx = -1;
+
+    function selectExcursionDest(key) {
+      selectedDestKey = key;
+      const d = EXCURSIONS[key];
+      const preview = document.getElementById('postcard-preview');
+      preview.className = `rounded-3xl p-3 bg-gradient-to-b ${d.cardGrad} ${key === 'romantic' ? 'text-white' : 'text-slate-950'} shadow-xl border-2 border-white/40 flex flex-col items-center text-center gap-1`;
+      document.getElementById('postcard-emojis').textContent = d.emojis;
+      document.getElementById('postcard-title').textContent = d.title;
+      document.getElementById('postcard-caption').textContent = `„${d.caption}”`;
+      document.querySelectorAll('.exc-dest-btn').forEach(b => {
+        b.classList.toggle('ring-2', b.dataset.dest === key);
+        b.classList.toggle('ring-amber-300', b.dataset.dest === key);
+      });
+    }
+
+    function switchExcModalTab(tab) {
+      const isAlbum = tab === 'album';
+      document.getElementById('exc-view-dest').classList.toggle('hidden', isAlbum);
+      document.getElementById('exc-view-album').classList.toggle('hidden', !isAlbum);
+      document.getElementById('tab-exc-dest').classList.toggle('bg-sky-600', !isAlbum);
+      document.getElementById('tab-exc-dest').classList.toggle('bg-white/15', isAlbum);
+      document.getElementById('tab-exc-album').classList.toggle('bg-sky-600', isAlbum);
+      document.getElementById('tab-exc-album').classList.toggle('bg-white/15', !isAlbum);
+      if (isAlbum) renderAlbum();
+    }
+
+    function openExcursionModal(tab = 'dest') {
+      selectExcursionDest(state.excursion || selectedDestKey);
+      document.getElementById('album-tab-count').textContent = state.album.length;
+      switchExcModalTab(tab);
+      document.getElementById('excursion-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('close-excursion').addEventListener('click', () => document.getElementById('excursion-modal').classList.add('hidden'));
+    document.getElementById('tab-exc-dest').addEventListener('click', () => switchExcModalTab('dest'));
+    document.getElementById('tab-exc-album').addEventListener('click', () => switchExcModalTab('album'));
+    document.querySelectorAll('.exc-dest-btn').forEach(b => b.addEventListener('click', () => { playSFX('pop'); selectExcursionDest(b.dataset.dest); }));
+
+    function startExcursion(key) {
+      if (state.isSleeping) setSleepMode(false);
+      state.excursion = key;
+      const d = EXCURSIONS[key];
+      document.getElementById('excursion-modal').classList.add('hidden');
+      applyAppearance();
+
+      ['living', 'kitchen', 'bathroom', 'bedroom'].forEach(r => {
+        document.getElementById(`decor-${r}`).classList.add('hidden');
+        document.getElementById(`panel-${r}`).classList.add('hidden');
+      });
+      document.getElementById('bottom-nav').classList.add('hidden');
+      document.getElementById('decor-excursion').classList.remove('hidden');
+      document.getElementById('panel-excursion').classList.remove('hidden');
+      document.getElementById('svg-excursion-scene').innerHTML = d.sceneSvg;
+      document.getElementById('active-exc-badge').textContent = d.title;
+      document.getElementById('exc-moment-icon').textContent = d.momentIcon;
+      document.getElementById('exc-moment-label').textContent = d.momentLabel;
+      document.getElementById('live-album-count').textContent = state.album.length;
+
+      playSFX('heart');
+      spawnParticles('✨', 6);
+      speakMaleLine(`Am ajuns la ${d.title}, ${randomAffection()}! Hai să facem o poză suvenir!`);
+    }
+
+    function exitExcursion(announce = true) {
+      state.excursion = null;
+      applyAppearance();
+      if (announce) {
+        switchRoom(state.room || 'living');
+        speakMaleLine(`Ne-am întors acasă, ${randomAffection()}! Ce excursie frumoasă! ❤️`);
+      }
+    }
+
+    document.getElementById('btn-depart-excursion').addEventListener('click', () => startExcursion(selectedDestKey));
+    document.getElementById('btn-exc-home').addEventListener('click', () => exitExcursion(true));
+    document.getElementById('btn-exc-other').addEventListener('click', () => openExcursionModal('dest'));
+    document.getElementById('btn-exc-album').addEventListener('click', () => openExcursionModal('album'));
+
+    document.getElementById('btn-exc-snapshot').addEventListener('click', () => {
+      const key = state.excursion || selectedDestKey;
+      const d = EXCURSIONS[key];
+      const vf = document.getElementById('camera-viewfinder');
+      const flash = document.getElementById('camera-flash-overlay');
+      vf.classList.remove('hidden');
+      playSFX('coin');
+
+      setTimeout(() => {
+        flash.classList.remove('hidden');
+        flash.style.animation = 'cameraFlash 0.5s ease-out forwards';
+        setTimeout(() => { flash.classList.add('hidden'); vf.classList.add('hidden'); }, 500);
+      }, 150);
+
+      state.album.push({
+        destKey: key,
+        title: d.title,
+        caption: d.caption,
+        date: new Date().toLocaleDateString('ro-RO', { day: '2-digit', month: 'short', year: 'numeric' })
+      });
+      state.coins += 15;
+      state.needs.love = clamp(state.needs.love + 6);
+      gainXP(8);
+      document.getElementById('live-album-count').textContent = state.album.length;
+      spawnParticles('📸', 4);
+      speakMaleLine(`Click! Poză salvată în album, ${randomAffection()}! +15 🪙 📸`);
+    });
+
+    document.getElementById('btn-exc-moment').addEventListener('click', () => {
+      const key = state.excursion || selectedDestKey;
+      const d = EXCURSIONS[key];
+      playSFX('heart');
+      spawnParticles(d.momentIcon, 5);
+      spawnParticles('❤️', 5);
+      state.needs.love = clamp(state.needs.love + 15);
+      state.coins += 20;
+      gainXP(15);
+      speakMaleLine(d.momentLines[Math.floor(Math.random() * d.momentLines.length)]);
+    });
+
+    function renderAlbum() {
+      const grid = document.getElementById('photo-album-grid');
+      document.getElementById('album-count').textContent = state.album.length;
+      document.getElementById('album-tab-count').textContent = state.album.length;
+      grid.innerHTML = '';
+
+      if (state.album.length === 0) {
+        grid.innerHTML = '<div class="col-span-2 text-center text-xs text-slate-300 bg-white/10 rounded-2xl p-6">Nu ai făcut încă nicio poză suvenir! Pleacă într-o excursie și apasă „📸 Fă o poză suvenir”!</div>';
+        return;
+      }
+
+      state.album.slice().reverse().forEach((photo, revIdx) => {
+        const realIdx = state.album.length - 1 - revIdx;
+        const d = EXCURSIONS[photo.destKey] || EXCURSIONS.macin;
+        const card = document.createElement('button');
+        card.className = 'toy-btn bg-white text-slate-900 p-2 pb-2.5 rounded-2xl shadow-lg flex flex-col items-center text-center';
+        card.innerHTML = `
+          <div class="w-full h-24 rounded-xl overflow-hidden mb-1.5 border border-slate-200">${d.miniSvg}</div>
+          <div class="text-[11px] font-extrabold leading-tight">${photo.title}</div>
+          <div class="text-[9px] text-slate-500 mt-0.5">${photo.date}</div>
+        `;
+        card.addEventListener('click', () => {
+          lightboxIdx = realIdx;
+          document.getElementById('lb-scene-box').innerHTML = d.miniSvg;
+          document.getElementById('lb-title').textContent = photo.title;
+          document.getElementById('lb-caption').textContent = `„${photo.caption}”`;
+          document.getElementById('lb-date').textContent = `Făcută pe ${photo.date}`;
+          document.getElementById('photo-lightbox').classList.remove('hidden');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('btn-lb-close').addEventListener('click', () => document.getElementById('photo-lightbox').classList.add('hidden'));
+    document.getElementById('btn-lb-delete').addEventListener('click', () => {
+      if (lightboxIdx >= 0) {
+        state.album.splice(lightboxIdx, 1);
+        saveState();
+        document.getElementById('photo-lightbox').classList.add('hidden');
+        renderAlbum();
+      }
+    });
+
+    /*************************************************************************
+     * 8. 4 MINI-JOCURI (PESCUIT LA DUNĂRE, SALĂ, COD IT, X ȘI 0)
+     *************************************************************************/
+    let activeMiniGame = 'fishing';
+    let fishingLoop = null;
+    let gymLoop = null;
+
+    function openGamesModal() {
+      document.getElementById('games-modal').classList.remove('hidden');
+      switchMiniGame(activeMiniGame);
+    }
+
+    function stopMiniGameLoops() {
+      clearInterval(fishingLoop);
+      clearInterval(gymLoop);
+    }
+
+    document.getElementById('close-games').addEventListener('click', () => {
+      stopMiniGameLoops();
+      document.getElementById('games-modal').classList.add('hidden');
+    });
+
+    function switchMiniGame(name) {
+      activeMiniGame = name;
+      stopMiniGameLoops();
+      document.querySelectorAll('.game-tab').forEach(t => {
+        const act = t.dataset.game === name;
+        t.classList.toggle('bg-sky-600', act);
+        t.classList.toggle('bg-white/15', !act);
+      });
+      ['fishing', 'gym', 'coding', 'ttt'].forEach(g => {
+        document.getElementById(`game-view-${g}`).classList.toggle('hidden', g !== name);
+      });
+      if (name === 'gym') startGymSlider();
+      if (name === 'coding') renderCodingPuzzle();
+      if (name === 'ttt') resetTTT();
+    }
+
+    document.querySelectorAll('.game-tab').forEach(t => t.addEventListener('click', () => { playSFX('pop'); switchMiniGame(t.dataset.game); }));
+
+    /* JOC 1: PESCUIT LA DUNĂRE CU LANSETA */
+    let fishState = 'idle';
+    let fishTension = 50;
+    let fishReel = 0;
+    const DANUBE_FISH = [
+      { name: 'Șalău de Dunăre (3.4 kg)', emoji: '🐟', coins: 45 },
+      { name: 'Somn Dunărean (8.2 kg)', emoji: '🐋', coins: 65 },
+      { name: 'Crap Sălbatic (4.5 kg)', emoji: '🐠', coins: 50 },
+      { name: 'Știucă (2.8 kg)', emoji: '🦈', coins: 40 },
+      { name: 'Caraș Auriu (1.2 kg)', emoji: '🐡', coins: 30 }
+    ];
+
+    document.getElementById('btn-fish-cast').addEventListener('click', () => {
+      playSFX('pop');
+      clearInterval(fishingLoop);
+      document.getElementById('fish-catch-popup').classList.add('hidden');
+      fishState = 'waiting';
+      fishTension = 50;
+      fishReel = 0;
+      document.getElementById('fish-reel-bar').style.width = '0%';
+      document.getElementById('fish-progress-text').textContent = '0%';
+      document.getElementById('fish-status-badge').textContent = 'Pluta e pe Dunăre... așteaptă să tragă!';
+      document.getElementById('fishing-bobber').setAttribute('transform', 'translate(220, 155)');
+
+      setTimeout(() => {
+        if (fishState !== 'waiting') return;
+        fishState = 'hooked';
+        playSFX('heart');
+        document.getElementById('fishing-bobber').setAttribute('transform', 'translate(220, 166)');
+        document.getElementById('fish-status-badge').textContent = '🔥 TRAGE UN PEȘTE! Apasă „Trage de mulinetă!”';
+
+        fishingLoop = setInterval(() => {
+          if (fishState !== 'hooked') return;
+          fishTension = Math.max(5, fishTension - 4.5);
+          document.getElementById('fish-tension-cursor').style.left = `${fishTension}%`;
+
+          if (fishTension >= 32 && fishTension <= 68) {
+            fishReel = Math.min(100, fishReel + 6);
+          } else {
+            fishReel = Math.max(0, fishReel - 2);
+          }
+          document.getElementById('fish-reel-bar').style.width = `${fishReel}%`;
+          document.getElementById('fish-progress-text').textContent = `${Math.round(fishReel)}%`;
+
+          if (fishReel >= 100) {
+            clearInterval(fishingLoop);
+            fishState = 'idle';
+            const caught = DANUBE_FISH[Math.floor(Math.random() * DANUBE_FISH.length)];
+            state.coins += caught.coins;
+            gainXP(18);
+            playSFX('coin');
+            document.getElementById('fish-catch-emoji').textContent = caught.emoji;
+            document.getElementById('fish-catch-title').textContent = `Ai prins un ${caught.name}!`;
+            document.getElementById('fish-catch-reward').textContent = `+${caught.coins} 🪙 • +18 XP`;
+            document.getElementById('fish-catch-popup').classList.remove('hidden');
+            speakMaleLine(`Uau, am scos un ${caught.name} din Dunăre, ${randomAffection()}! 🎣`);
+          }
+        }, 120);
+      }, 1350);
+    });
+
+    document.getElementById('btn-fish-reel').addEventListener('click', () => {
+      if (fishState !== 'hooked') return;
+      playSFX('pop');
+      fishTension = Math.min(92, fishTension + 14);
+      document.getElementById('fish-tension-cursor').style.left = `${fishTension}%`;
+    });
+
+    /* JOC 2: ANTRENAMENT LA SALĂ */
+    let gymPos = 0;
+    let gymDir = 1;
+    let gymReps = 0;
+
+    function startGymSlider() {
+      clearInterval(gymLoop);
+      gymLoop = setInterval(() => {
+        gymPos += gymDir * 3.5;
+        if (gymPos >= 96) { gymPos = 96; gymDir = -1; }
+        if (gymPos <= 0) { gymPos = 0; gymDir = 1; }
+        const slider = document.getElementById('gym-slider');
+        if (slider) slider.style.left = `${gymPos}%`;
+      }, 30);
+    }
+
+    document.getElementById('btn-gym-lift').addEventListener('click', () => {
+      if (gymPos >= 35 && gymPos <= 65) {
+        playSFX('coin');
+        gymReps += 1;
+        document.getElementById('gym-emoji').textContent = '💪🔥';
+        setTimeout(() => { document.getElementById('gym-emoji').textContent = '🏋🏻‍♂️'; }, 350);
+        if (gymReps >= 5) {
+          gymReps = 0;
+          state.coins += 45;
+          state.needs.energy = clamp(state.needs.energy - 10);
+          gainXP(20);
+          speakMaleLine(`Antrenament complet la sală, ${randomAffection()}! +45 🪙 💪`);
+        } else {
+          playSFX('pop');
+        }
+      } else {
+        playSFX('eat');
+      }
+      document.getElementById('gym-reps-label').textContent = `Repetări: ${gymReps} / 5`;
+    });
+
+    document.getElementById('btn-gym-shake').addEventListener('click', () => {
+      playSFX('heart');
+      state.needs.energy = clamp(state.needs.energy + 15);
+      state.coins += 10;
+      gainXP(6);
+      speakMaleLine(`Shake proteic după sală! Mersi, ${randomAffection()}! 🥤`);
+    });
+
+    /* JOC 3: DEBUG & CODE IT */
+    const CODE_PUZZLES = [
+      {
+        code: `let iubire = 100;\nif (corinaZambeste) {\n  iubire = ???;\n}`,
+        q: 'Ce expresie crește iubirea la infinit?',
+        options: ['iubire + 999', 'null', '0'],
+        correct: 0
+      },
+      {
+        code: `for (let i = 0; i < 3; i++) {\n  console.log("Te iubesc!");\n}`,
+        q: 'De câte ori va afișa Andrei „Te iubesc!”?',
+        options: ['De 2 ori', 'De 3 ori', 'De 4 ori'],
+        correct: 1
+      },
+      {
+        code: `const cuplu = ["Andrei", "Corina"];\nreturn cuplu.length;`,
+        q: 'Ce valoare returnează codul?',
+        options: ['1', '2', 'undefined'],
+        correct: 1
+      }
+    ];
+    let codeIndex = 0;
+    let codeSolved = 0;
+
+    function renderCodingPuzzle() {
+      const p = CODE_PUZZLES[codeIndex % CODE_PUZZLES.length];
+      document.getElementById('code-snippet-box').textContent = p.code;
+      document.getElementById('code-question-text').textContent = p.q;
+      const list = document.getElementById('code-options-list');
+      list.innerHTML = '';
+      p.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'toy-btn bg-indigo-600/80 border border-indigo-300 text-white font-bold py-2.5 px-3 rounded-xl text-xs text-left';
+        btn.textContent = `${i + 1}. ${opt}`;
+        btn.addEventListener('click', () => {
+          if (i === p.correct) {
+            playSFX('coin');
+            codeSolved += 1;
+            codeIndex += 1;
+            state.coins += 35;
+            gainXP(15);
+            document.getElementById('code-score-badge').textContent = `Rezolvate: ${codeSolved}`;
+            renderCodingPuzzle();
+          } else {
+            playSFX('eat');
+          }
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    /* JOC 4: X ȘI 0 CU ANDREI */
+    let tttCells = Array(9).fill('');
+    let tttActive = true;
+
+    function checkTTTWinner(b) {
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      for (const [a, c, d] of wins) {
+        if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+      }
+      return b.includes('') ? null : 'draw';
+    }
+
+    function renderTTT() {
+      const board = document.getElementById('ttt-board');
+      board.innerHTML = '';
+      tttCells.forEach((val, idx) => {
+        const cell = document.createElement('button');
+        cell.className = 'toy-btn bg-white/15 border border-white/25 rounded-2xl text-3xl font-extrabold flex items-center justify-center';
+        cell.textContent = val;
+        cell.addEventListener('click', () => {
+          if (!tttActive || tttCells[idx]) return;
+          tttCells[idx] = '❌';
+          playSFX('pop');
+          let w = checkTTTWinner(tttCells);
+          if (w) return finishTTT(w);
+
+          const empty = tttCells.map((v, i) => v === '' ? i : -1).filter(i => i >= 0);
+          if (empty.length > 0) {
+            const pick = empty[Math.floor(Math.random() * empty.length)];
+            tttCells[pick] = '⭕';
+          }
+          w = checkTTTWinner(tttCells);
+          if (w) return finishTTT(w);
+          renderTTT();
+        });
+        board.appendChild(cell);
+      });
+    }
+
+    function finishTTT(winner) {
+      tttActive = false;
+      renderTTT();
+      const status = document.getElementById('ttt-status');
+      if (winner === '❌') {
+        status.textContent = '🎉 Ai câștigat! +40 🪙';
+        state.coins += 40;
+        gainXP(15);
+        playSFX('coin');
+      } else if (winner === '⭕') {
+        status.textContent = '😎 A câștigat Andrei de data asta!';
+      } else {
+        status.textContent = '🤝 Egalitate! +15 🪙';
+        state.coins += 15;
+        updateHUD();
+      }
+    }
+
+    function resetTTT() {
+      tttCells = Array(9).fill('');
+      tttActive = true;
+      document.getElementById('ttt-status').textContent = 'Tu ești ❌, Andrei este ⭕';
+      renderTTT();
+    }
+    document.getElementById('btn-ttt-reset').addEventListener('click', resetTTT);
+
+    /*************************************************************************
+     * 9. MAGAZIN (9 HAINE + 6 ACCESORII + 48 PIESE MOBILIER ÎN TOATE CAMERELE)
+     *************************************************************************/
+    const OUTFITS = [
+      { id: 'sport-black', name: 'Tricou Sport Negru', icon: '🖤', price: 0 },
+      { id: 'hoodie-it', name: 'Hanorac <code/> IT', icon: '💻', price: 120, longPants: true, pantsColor: '#1e293b' },
+      { id: 'shirt-white', name: 'Cămașă Albă Date', icon: '👔', price: 150, longPants: true, pantsColor: '#0f172a' },
+      { id: 'tank-gym', name: 'Maiou Sală Fitness', icon: '💪', price: 90 },
+      { id: 'fishing-vest', name: 'Vestă Pescuit Dunăre', icon: '🎣', price: 130, longPants: true, pantsColor: '#3f6212' },
+      { id: 'sweater-cream', name: 'Pulover Crem', icon: '🧶', price: 140, longPants: true, pantsColor: '#334155' },
+      { id: 'denim-jacket', name: 'Geacă de Blugi', icon: '🧥', price: 180, longPants: true, pantsColor: '#0f172a' },
+      { id: 'suit-slim', name: 'Costum Slim-Fit', icon: '🤵', price: 240, longPants: true, pantsColor: '#0f172a' },
+      { id: 'pajama-stars', name: 'Pijama cu Stele', icon: '🌙', price: 100, longPants: true, pantsColor: '#1d4ed8' }
+    ];
+
+    const ACCESSORIES = [
+      { id: 'sunglasses', name: 'Ochelari de Soare', icon: '🕶️', price: 80 },
+      { id: 'headphones', name: 'Căști Gaming RGB', icon: '🎧', price: 110 },
+      { id: 'cap', name: 'Șapcă Sport', icon: '🧢', price: 75 },
+      { id: 'fisherhat', name: 'Pălărie Pescar', icon: '👒', price: 85 },
+      { id: 'watch', name: 'Ceas Metalic', icon: '⌚', price: 130 },
+      { id: 'crown', name: 'Coroană Rege', icon: '👑', price: 300 }
+    ];
+
+    const ROOM_FURNITURE_CATALOG = {
+      living: [
+        { slot: 'sofa', idx: 0, name: 'Canapea Gri Modernă', icon: '🛋️', price: 0 },
+        { slot: 'sofa', idx: 1, name: 'Colțar Catifea Bleumarin', icon: '🛋️', price: 120 },
+        { slot: 'sofa', idx: 2, name: 'Canapea Piele Cognac', icon: '🛋️', price: 160 },
+        { slot: 'desk', idx: 0, name: 'Birou Laptop Simplu', icon: '💻', price: 0 },
+        { slot: 'desk', idx: 1, name: 'Setup Dual-Monitor Cod', icon: '🖥️', price: 140 },
+        { slot: 'desk', idx: 2, name: 'Stație Pro Triple-RGB', icon: '🎮', price: 210 },
+        { slot: 'window', idx: 0, name: 'Priveliște Munții Măcin', icon: '🏔️', price: 0 },
+        { slot: 'window', idx: 1, name: 'Priveliște Munții Bucegi', icon: '⛰️', price: 110 },
+        { slot: 'window', idx: 2, name: 'Apus la Dunăre', icon: '🌅', price: 130 },
+        { slot: 'decor', idx: 0, name: 'Monstera & Covor Țesut', icon: '🪴', price: 0 },
+        { slot: 'decor', idx: 1, name: 'Bibliotecă & Tablouri', icon: '📚', price: 85 },
+        { slot: 'decor', idx: 2, name: 'Acvariu Luminat', icon: '🐠', price: 120 }
+      ],
+      kitchen: [
+        { slot: 'counter', idx: 0, name: 'Blat Lemn Cald', icon: '🪵', price: 0 },
+        { slot: 'counter', idx: 1, name: 'Insulă Marmură Albă', icon: '🏛️', price: 130 },
+        { slot: 'counter', idx: 2, name: 'Bucătărie Modernă Antracit', icon: '🖤', price: 175 },
+        { slot: 'appliances', idx: 0, name: 'Espressor & Prăjitor', icon: '☕', price: 0 },
+        { slot: 'appliances', idx: 1, name: 'Combină Inox & Air Fryer', icon: '🧊', price: 140 },
+        { slot: 'appliances', idx: 2, name: 'Bar Cafea & Cuptor Smart', icon: '🔥', price: 190 },
+        { slot: 'table', idx: 0, name: 'Masă Lemn 2 Persoane', icon: '🍽️', price: 0 },
+        { slot: 'table', idx: 1, name: 'Masă Rotundă Scandi', icon: '🥐', price: 100 },
+        { slot: 'table', idx: 2, name: 'Masă Cină cu Lumânări', icon: '🕯️', price: 145 },
+        { slot: 'decor', idx: 0, name: 'Raft Condimente & Plante', icon: '🌿', price: 0 },
+        { slot: 'decor', idx: 1, name: 'Ceas Retro & Tablou', icon: '🕰️', price: 75 },
+        { slot: 'decor', idx: 2, name: 'Colț Cafea & Neon', icon: '✨', price: 105 }
+      ],
+      bath: [
+        { slot: 'tub', idx: 0, name: 'Cadă Albă Clasică', icon: '🛁', price: 0 },
+        { slot: 'tub', idx: 1, name: 'Cabină Duș Walk-In', icon: '🚿', price: 140 },
+        { slot: 'tub', idx: 2, name: 'Jacuzzi Spa Lumini Albastre', icon: '🫧', price: 200 },
+        { slot: 'vanity', idx: 0, name: 'Chiuvetă Albă & Oglindă', icon: '🪞', price: 0 },
+        { slot: 'vanity', idx: 1, name: 'Oglindă LED & Blat Lemn', icon: '💡', price: 120 },
+        { slot: 'vanity', idx: 2, name: 'Chiuvetă Marmură & Gold', icon: '✨', price: 165 },
+        { slot: 'tiles', idx: 0, name: 'Faianță Albastru Marin', icon: '💠', price: 0 },
+        { slot: 'tiles', idx: 1, name: 'Mozaic Verde Smarald', icon: '💚', price: 110 },
+        { slot: 'tiles', idx: 2, name: 'Marmură Neagră & Auriu', icon: '🖤', price: 160 },
+        { slot: 'decor', idx: 0, name: 'Prosoape Pufoase & Plante', icon: '🪴', price: 0 },
+        { slot: 'decor', idx: 1, name: 'Raft Cosmetice & Lumânări', icon: '🕯️', price: 80 },
+        { slot: 'decor', idx: 2, name: 'Difuzor Arome SPA', icon: '🧴', price: 95 }
+      ],
+      bedroom: [
+        { slot: 'bed', idx: 0, name: 'Pat Dublu Gri', icon: '🛏️', price: 0 },
+        { slot: 'bed', idx: 1, name: 'Pat Tapițat Catifea', icon: '❤️', price: 150 },
+        { slot: 'bed', idx: 2, name: 'Pat Baldachin cu Luminițe', icon: '✨', price: 210 },
+        { slot: 'nightstand', idx: 0, name: 'Noptieră Lemn Simplă', icon: '🪵', price: 0 },
+        { slot: 'nightstand', idx: 1, name: 'Noptieră Albă + Veioză', icon: '🪔', price: 95 },
+        { slot: 'nightstand', idx: 2, name: 'Noptieră Modernă + Ceas', icon: '⏰', price: 125 },
+        { slot: 'dresser', idx: 0, name: 'Comodă Lemn & TV', icon: '📺', price: 0 },
+        { slot: 'dresser', idx: 1, name: 'Dressing cu Oglindă Mare', icon: '🪞', price: 145 },
+        { slot: 'dresser', idx: 2, name: 'Sistem Home Cinema & LED', icon: '🎬', price: 195 },
+        { slot: 'decor', idx: 0, name: 'Ghirlandă Luminoasă', icon: '✨', price: 0 },
+        { slot: 'decor', idx: 1, name: 'Tablouri & Covor Pufos', icon: '🖼️', price: 85 },
+        { slot: 'decor', idx: 2, name: 'Fereastră Cer Înstelat', icon: '🌙', price: 115 }
+      ]
+    };
+
+    let activeShopCat = 'outfits';
+
+    function openShopModal() {
+      document.getElementById('shop-coins').textContent = state.coins;
+      document.getElementById('shop-modal').classList.remove('hidden');
+      renderShopGrid();
+    }
+    document.getElementById('close-shop').addEventListener('click', () => document.getElementById('shop-modal').classList.add('hidden'));
+
+    document.querySelectorAll('.shop-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSFX('pop');
+        activeShopCat = btn.dataset.cat;
+        document.querySelectorAll('.shop-cat-btn').forEach(b => {
+          b.classList.toggle('bg-pink-600', b.dataset.cat === activeShopCat);
+          b.classList.toggle('bg-white/15', b.dataset.cat !== activeShopCat);
+        });
+        renderShopGrid();
+      });
+    });
+
+    function renderShopGrid() {
+      const grid = document.getElementById('shop-items-grid');
+      grid.innerHTML = '';
+
+      if (activeShopCat === 'outfits') {
+        OUTFITS.forEach(item => {
+          const owned = state.ownedClothes.includes(item.id);
+          const equipped = state.equippedOutfit === item.id;
+          const card = document.createElement('button');
+          card.className = `toy-btn p-2.5 rounded-2xl border flex flex-col items-center text-center ${equipped ? 'bg-emerald-600/40 border-emerald-300' : 'bg-white/10 border-white/20'}`;
+          card.innerHTML = `
+            <span class="text-2xl">${item.icon}</span>
+            <span class="text-xs font-extrabold mt-1">${item.name}</span>
+            <span class="text-[10px] font-bold mt-1 px-2 py-0.5 rounded-full ${equipped ? 'bg-emerald-400 text-slate-950' : owned ? 'bg-white/20' : 'bg-amber-400 text-slate-950'}">
+              ${equipped ? '✓ Echipat' : owned ? 'Îmbracă' : `🪙 ${item.price}`}
+            </span>
+          `;
+          card.addEventListener('click', () => {
+            if (owned) {
+              state.equippedOutfit = item.id;
+              playSFX('pop');
+            } else if (state.coins >= item.price) {
+              state.coins -= item.price;
+              state.ownedClothes.push(item.id);
+              state.equippedOutfit = item.id;
+              playSFX('coin');
+            } else {
+              speakMaleLine(`Mai strângem câțiva bănuți la mini-jocuri, ${randomAffection()}! 🪙`);
+              return;
+            }
+            applyAppearance();
+            updateHUD();
+            renderShopGrid();
+          });
+          grid.appendChild(card);
+        });
+      } else if (activeShopCat === 'accessories') {
+        ACCESSORIES.forEach(item => {
+          const owned = state.ownedAccessories.includes(item.id);
+          const equipped = state.equippedAccessory === item.id;
+          const card = document.createElement('button');
+          card.className = `toy-btn p-2.5 rounded-2xl border flex flex-col items-center text-center ${equipped ? 'bg-emerald-600/40 border-emerald-300' : 'bg-white/10 border-white/20'}`;
+          card.innerHTML = `
+            <span class="text-2xl">${item.icon}</span>
+            <span class="text-xs font-extrabold mt-1">${item.name}</span>
+            <span class="text-[10px] font-bold mt-1 px-2 py-0.5 rounded-full ${equipped ? 'bg-rose-400 text-slate-950' : owned ? 'bg-white/20' : 'bg-amber-400 text-slate-950'}">
+              ${equipped ? 'Scoate' : owned ? 'Pune' : `🪙 ${item.price}`}
+            </span>
+          `;
+          card.addEventListener('click', () => {
+            if (owned) {
+              state.equippedAccessory = equipped ? null : item.id;
+              playSFX('pop');
+            } else if (state.coins >= item.price) {
+              state.coins -= item.price;
+              state.ownedAccessories.push(item.id);
+              state.equippedAccessory = item.id;
+              playSFX('coin');
+            } else {
+              speakMaleLine(`Nu avem destui bănuți încă, ${randomAffection()}! 🪙`);
+              return;
+            }
+            applyAppearance();
+            updateHUD();
+            renderShopGrid();
+          });
+          grid.appendChild(card);
+        });
+      } else if (activeShopCat.startsWith('furn-')) {
+        const roomKey = activeShopCat.replace('furn-', '');
+        const items = ROOM_FURNITURE_CATALOG[roomKey] || [];
+        items.forEach(item => {
+          const key = `${item.slot}-${item.idx}`;
+          const owned = state.ownedFurniture[roomKey].includes(key);
+          const active = state.furniture[roomKey][item.slot] === item.idx;
+          const card = document.createElement('button');
+          card.className = `toy-btn p-2.5 rounded-2xl border flex flex-col items-center text-center ${active ? 'bg-emerald-600/40 border-emerald-300' : 'bg-white/10 border-white/20'}`;
+          card.innerHTML = `
+            <span class="text-2xl">${item.icon}</span>
+            <span class="text-xs font-extrabold mt-1">${item.name}</span>
+            <span class="text-[10px] font-bold mt-1 px-2 py-0.5 rounded-full ${active ? 'bg-emerald-400 text-slate-950' : owned ? 'bg-white/20' : 'bg-amber-400 text-slate-950'}">
+              ${active ? '✓ Instalat' : owned ? 'Instalează' : `🪙 ${item.price}`}
+            </span>
+          `;
+          card.addEventListener('click', () => {
+            if (owned) {
+              state.furniture[roomKey][item.slot] = item.idx;
+              playSFX('pop');
+            } else if (state.coins >= item.price) {
+              state.coins -= item.price;
+              state.ownedFurniture[roomKey].push(key);
+              state.furniture[roomKey][item.slot] = item.idx;
+              playSFX('coin');
+            } else {
+              speakMaleLine(`Mai jucăm un meci ca să cumpărăm asta, ${randomAffection()}! 🪙`);
+              return;
+            }
+            renderAllRoomsSVG();
+            updateHUD();
+            renderShopGrid();
+          });
+          grid.appendChild(card);
+        });
+      }
+    }
+
+    /*************************************************************************
+     * 10. SETĂRI, TRANSFER COD SALVARE & INIȚIALIZARE INSTANTANEE
+     *************************************************************************/
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+      document.getElementById('btn-toggle-mute').textContent = state.muted ? 'Oprit' : 'Pornit';
+      document.getElementById('voice-pitch-range').value = state.voicePitch;
+      document.getElementById('pitch-val-label').textContent = `${state.voicePitch}x`;
+      document.getElementById('settings-modal').classList.remove('hidden');
+    });
+    document.getElementById('close-settings').addEventListener('click', () => document.getElementById('settings-modal').classList.add('hidden'));
+    document.getElementById('btn-settings-done').addEventListener('click', () => document.getElementById('settings-modal').classList.add('hidden'));
+
+    document.getElementById('btn-toggle-mute').addEventListener('click', () => {
+      state.muted = !state.muted;
+      document.getElementById('btn-toggle-mute').textContent = state.muted ? 'Oprit' : 'Pornit';
+      saveState();
+    });
+
+    document.getElementById('voice-pitch-range').addEventListener('input', e => {
+      state.voicePitch = parseFloat(e.target.value);
+      document.getElementById('pitch-val-label').textContent = `${state.voicePitch.toFixed(2)}x`;
+      saveState();
+    });
+
+    document.getElementById('btn-copy-save').addEventListener('click', () => {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const inp = document.getElementById('import-save-input');
+      inp.value = code;
+      inp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      playSFX('coin');
+      speakMaleLine('Codul de salvare a fost copiat, iubire! 📋💾');
+    });
+
+    document.getElementById('btn-import-save').addEventListener('click', () => {
+      const val = document.getElementById('import-save-input').value.trim();
+      if (!val) return;
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(val))));
+        state = deepMergeSafe(DEFAULT_STATE, parsed);
+        state.excursion = null;
+        saveState();
+        applyAppearance();
+        switchRoom(state.room || 'living');
+        updateHUD();
+        document.getElementById('settings-modal').classList.add('hidden');
+        playSFX('heart');
+        speakMaleLine('Progresul a fost încărcat cu succes, Corina! ❤️');
+      } catch (e) {
+        speakMaleLine('Codul introdus nu este valid, bebe! 😅');
+      }
+    });
+
+    document.getElementById('btn-reset-game').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      applyAppearance();
+      switchRoom('living');
+      updateHUD();
+      document.getElementById('settings-modal').classList.add('hidden');
+      speakMaleLine('Am resetat jocul de la început, Corina! ❤️');
+    });
+
+    /* Pornire imediată direct în sufragerie */
+    renderKitchenFoods();
+    applyAppearance();
+    switchRoom(state.room || 'living');
+    updateHUD();
+  </script>
+</body>
+</html>
